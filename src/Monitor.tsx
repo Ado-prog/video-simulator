@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useMemo, Fragment, useEffect, useRef, useState } from "react";
 import type { ScenePalette, BackdropKind } from "./lighting";
 import { blurDisc } from "./optics";
 import type { Look } from "./looks";
@@ -107,6 +107,7 @@ type Props = {
   palette: ScenePalette;
   backdrop: BackdropKind;
   photo?: string; // background photo URL
+  astro?: { trailPx: number }; // night sky with stars and the Milky Way; trailPx = star trail length on the monitor
   illu?: IlluSet; // illustrated people instead of the drawn figures
   exposureDelta: number;
   cast: [number, number, number];
@@ -755,6 +756,65 @@ function AudioMeter({ m, H }: { m: MeterInput; H: number }) {
   );
 }
 
+/** Night sky: stars (pin-points or trails) and the Milky Way band. Drawn at infinity. */
+function AstroSky({ w, h, trailPx }: { w: number; h: number; trailPx: number }) {
+  const stars = useMemo(() => {
+    let seed = 20261128;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const out: { x: number; y: number; r: number; a: number; c: string }[] = [];
+    const horizon = h / 2 + 2;
+    // band of the Milky Way: from lower left to upper right
+    const bandAt = (x: number) => horizon - 6 - (x / w) * h * 0.62;
+    for (let i = 0; i < 520; i++) {
+      const inBand = i < 300;
+      const x = rnd() * w;
+      const y = inBand ? bandAt(x) + (rnd() + rnd() + rnd() - 1.5) * h * 0.13 : rnd() * horizon;
+      if (y < 0 || y > horizon) continue;
+      const m = Math.pow(rnd(), 3.2); // few bright, many faint stars
+      const col = rnd();
+      out.push({ x, y, r: 0.22 + m * 0.9, a: 0.35 + m * 0.65, c: col < 0.12 ? "#ffd9b0" : col < 0.22 ? "#cfe0ff" : "#ffffff" });
+    }
+    return { out, bandAt, horizon };
+  }, [w, h]);
+  // stars turn around the celestial pole (far above the frame): arcs whose length grows with the exposure
+  const pole = { x: w * 0.12, y: -h * 2.2 };
+  const trail = (x: number, y: number) => {
+    const dx = x - pole.x, dy = y - pole.y;
+    const r = Math.hypot(dx, dy);
+    const phi = Math.min(trailPx, 80) / r;
+    const a0 = Math.atan2(dy, dx), a1 = a0 - phi;
+    return `M${x.toFixed(2)} ${y.toFixed(2)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${(pole.x + r * Math.cos(a1)).toFixed(2)} ${(pole.y + r * Math.sin(a1)).toFixed(2)}`;
+  };
+  const { out, bandAt, horizon } = stars;
+  const glow = [0.1, 0.3, 0.5, 0.7, 0.9].map((f) => ({ x: f * w, y: bandAt(f * w) }));
+  const dim = trailPx > 1 ? Math.max(0.35, 1 / Math.sqrt(trailPx)) : 1; // a trail spreads the same light over more pixels
+  return (
+    <g>
+      <defs>
+        <filter id="m-mw-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={h * 0.06} /></filter>
+        <filter id="m-mw-dust" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={h * 0.025} /></filter>
+      </defs>
+      <g filter="url(#m-mw-glow)" opacity={0.5}>
+        {glow.map((g, i) => (
+          <ellipse key={i} cx={g.x} cy={g.y} rx={w * 0.16} ry={h * 0.1} fill={i < 2 ? "#e8c9a0" : "#b9c6e6"} opacity={i < 2 ? 0.75 : 0.5} transform={`rotate(-32 ${g.x} ${g.y})`} />
+        ))}
+      </g>
+      <g filter="url(#m-mw-dust)" opacity={0.55}>
+        {glow.slice(0, 4).map((g, i) => (
+          <ellipse key={i} cx={g.x + w * 0.02} cy={g.y + h * 0.015} rx={w * 0.1} ry={h * 0.025} fill="#05070d" transform={`rotate(-32 ${g.x} ${g.y})`} />
+        ))}
+      </g>
+      {out.filter((s) => s.y < horizon).map((s, i) =>
+        trailPx > 0.6 ? (
+          <path key={i} d={trail(s.x, s.y)} stroke={s.c} strokeWidth={s.r * 1.6} strokeLinecap="round" fill="none" opacity={s.a * dim} />
+        ) : (
+          <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={s.c} opacity={s.a} />
+        ),
+      )}
+    </g>
+  );
+}
+
 export default function Monitor(p: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -1019,6 +1079,7 @@ export default function Monitor(p: Props) {
             ))}
             {([
               ["m-b-hills", sd(hillsD)],
+              ["m-b-stars", sd(1e6)],
               ["m-b-back", sd(backD)],
               ["m-b-photo", sd(photoD)],
               ...subjRows.map((row, i): [string, number] => [`m-b-row-${i}`, sd(d + row.offset)]),
@@ -1110,6 +1171,11 @@ export default function Monitor(p: Props) {
             <g filter="url(#m-expose)">
               <rect width={W} height={H / 2 + 1} fill="url(#m-sky)" />
               <rect y={H / 2} width={W} height={H / 2} fill="url(#m-ground)" />
+              {p.astro && !p.photo && (
+                <g filter="url(#m-b-stars)">
+                  <AstroSky w={W} h={H} trailPx={p.astro.trailPx} />
+                </g>
+              )}
               {!P.indoor && p.cpl > 0 && (
                 <rect width={W} height={H / 2} fill="url(#m-cpl)" opacity={p.cpl * 0.55} style={{ mixBlendMode: "multiply" }} />
               )}

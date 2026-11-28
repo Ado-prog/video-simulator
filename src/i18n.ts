@@ -113,6 +113,7 @@ const BASE = {
       "golden": "Goldene Stunde",
       "blue": "Blaue Stunde",
       "night": "Nacht – Lichterkette",
+      "astro": "Sternenhimmel – Milchstraße",
       "hall": "Hochzeitssaal",
       "disco": "Saal – Party/Disco-Licht"
     },
@@ -278,6 +279,7 @@ const BASE = {
       "golden": "Zlatni sat",
       "blue": "Plavi sat",
       "night": "Noć – lampice",
+      "astro": "Zvjezdano nebo – Mliječni put",
       "hall": "Svadbena sala",
       "disco": "Sala – žurka/disko svjetla"
     },
@@ -443,6 +445,7 @@ const BASE = {
       "golden": "Zlatni sat",
       "blue": "Plavi sat",
       "night": "Noć – lampice",
+      "astro": "Zvezdano nebo – Mlečni put",
       "hall": "Svadbena sala",
       "disco": "Sala – žurka/disko svetla"
     },
@@ -608,6 +611,7 @@ const BASE = {
       "golden": "Ora e artë",
       "blue": "Ora blu",
       "night": "Natë – drita zbukuruese",
+      "astro": "Qiell me yje – Rruga e Qumështit",
       "hall": "Sallë dasme",
       "disco": "Sallë – festë/drita disko"
     },
@@ -773,6 +777,7 @@ const BASE = {
       "golden": "Golden hour",
       "blue": "Blue hour",
       "night": "Night – string lights",
+      "astro": "Starry sky – Milky Way",
       "hall": "Wedding hall",
       "disco": "Hall – party/disco lights"
     },
@@ -929,6 +934,7 @@ const BASE = {
       "golden": "Altın saat",
       "blue": "Mavi saat",
       "night": "Gece – ışık zinciri",
+      "astro": "Yıldızlı gökyüzü – Samanyolu",
       "hall": "Düğün salonu",
       "disco": "Salon – parti/disko ışıkları"
     },
@@ -1094,6 +1100,7 @@ const BASE = {
       "golden": "Hora dorada",
       "blue": "Hora azul",
       "night": "Noche – guirnalda de luces",
+      "astro": "Cielo estrellado – Vía Láctea",
       "hall": "Salón de bodas",
       "disco": "Salón – fiesta/luces disco"
     },
@@ -1259,6 +1266,7 @@ const BASE = {
       "golden": "Heure dorée",
       "blue": "Heure bleue",
       "night": "Nuit – guirlande lumineuse",
+      "astro": "Ciel étoilé – Voie lactée",
       "hall": "Salle de mariage",
       "disco": "Salle – fête/lumières disco"
     },
@@ -1424,6 +1432,7 @@ const BASE = {
       "golden": "Золотой час",
       "blue": "Синий час",
       "night": "Ночь – гирлянда",
+      "astro": "Звёздное небо – Млечный Путь",
       "hall": "Свадебный зал",
       "disco": "Зал – вечеринка/диско-свет"
     },
@@ -1589,6 +1598,7 @@ const BASE = {
       "golden": "ゴールデンアワー",
       "blue": "ブルーアワー",
       "night": "夜 – イルミネーション",
+      "astro": "星空 – 天の川",
       "hall": "結婚式場",
       "disco": "ホール – パーティー/ディスコ照明"
     },
@@ -1754,6 +1764,7 @@ const BASE = {
       "golden": "黄金时刻",
       "blue": "蓝调时刻",
       "night": "夜晚 – 灯串",
+      "astro": "星空 – 银河",
       "hall": "婚礼大厅",
       "disco": "大厅 – 派对/迪斯科灯光"
     },
@@ -1919,6 +1930,7 @@ const BASE = {
       "golden": "골든 아워",
       "blue": "블루 아워",
       "night": "밤 – 전구 장식",
+      "astro": "별이 빛나는 하늘 – 은하수",
       "hall": "웨딩홀",
       "disco": "홀 – 파티/디스코 조명"
     },

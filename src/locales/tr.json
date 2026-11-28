@@ -43,7 +43,11 @@
   "nzHead": "Görüntü gürültüsü & ETTR",
   "nzOn": "Gürültüyü simüle et",
   "nzEttr": "ETTR önizlemesi: kurguda düşür",
-  "nzChip": { "low": "Gürültü düşük", "mid": "Gürültü orta", "high": "Gürültü yüksek" },
+  "nzChip": {
+   "low": "Gürültü düşük",
+   "mid": "Gürültü orta",
+   "high": "Gürültü yüksek"
+  },
   "nzOffChip": "Gürültü kapalı",
   "nzStateOn": "Gürültü simülasyonu açık: gürültü ISO, az ışık ve az pozlamayla artar – Log'da en çok gölgelerde görünür.",
   "nzStateOff": "Gürültü simülasyonu kapalı: görüntü gerçekte olduğundan daha temiz.",
@@ -59,8 +63,28 @@
   "safetyChip": "Güvenlik kanalı {x} dB",
   "camHead": "Kamera menüsündeki ayarlar",
   "appHead": "Alıcı / uygulamadaki ayarlar",
-  "camKeys": { "pattern": "Yönlülük karakteristiği", "f32": "32-bit float kayıt", "ch4": "4 kanallı kayıt (yedek)", "level": "Kayıt seviyesi", "wind": "Rüzgâr gürültüsü azaltma", "rate": "Örnekleme hızı 48 / 96 kHz", "hp": "Kulaklık sesi", "power": "Kamera pabucundan güç" },
-  "appKeys": { "gain": "Gain", "hpf": "High-pass filtresi", "f32": "Cihazda 32-bit float", "tc": "Timecode", "safety": "Güvenlik kanalı", "stereo": "Mono / Stereo / Merged", "led": "LED parlaklığı", "nc": "Gürültü engelleme", "rec": "Cihazda kayıt", "fw": "Firmware güncellemesi" },
+  "camKeys": {
+   "pattern": "Yönlülük karakteristiği",
+   "f32": "32-bit float kayıt",
+   "ch4": "4 kanallı kayıt (yedek)",
+   "level": "Kayıt seviyesi",
+   "wind": "Rüzgâr gürültüsü azaltma",
+   "rate": "Örnekleme hızı 48 / 96 kHz",
+   "hp": "Kulaklık sesi",
+   "power": "Kamera pabucundan güç"
+  },
+  "appKeys": {
+   "gain": "Gain",
+   "hpf": "High-pass filtresi",
+   "f32": "Cihazda 32-bit float",
+   "tc": "Timecode",
+   "safety": "Güvenlik kanalı",
+   "stereo": "Mono / Stereo / Merged",
+   "led": "LED parlaklığı",
+   "nc": "Gürültü engelleme",
+   "rec": "Cihazda kayıt",
+   "fw": "Firmware güncellemesi"
+  },
   "noiseTip": "NOISE CUT sabit gürültüyü (klima, fan) giderir – HI'da sesler biraz yapay gelebilir.",
   "windTip": "HI'da WIND CUT düşük frekansları daha sert keser – dışarıda rüzgârda iyi, içeride sesler daha ince gelir.",
   "micLimTip": "Mikrofondaki limiter yüksek tepeleri kameraya ulaşmadan yakalar (AUTO: yalnızca gerektiğinde).",
@@ -117,7 +141,19 @@
   "phantomTip": "48 V fantom güç gerekir: kamerada yalnızca XLR adaptörüyle (ör. DMW-XLR2, XLR-K3M) veya kaydediciyle.",
   "phoneTip": "Bu sistem telefonlar için yapılmıştır – kamerada yalnızca ek alıcı/adaptörle.",
   "rangeTip": "⚠ {x} uzakta: menzil sınırına yakın (vücutlar ve duvarlar sinyali emer) – yedek olarak vericide dahili kaydı aç.",
-  "approx": "Değerler yaklaşıktır, üreticilerin verilerinden."
+  "approx": "Değerler yaklaşıktır, üreticilerin verilerinden.",
+  "astroBtn": "🌌 Samanyolu için ayarla",
+  "astroHead": "Samanyolu – ayarlananlar / kamerada yapman gerekenler:",
+  "astroAp": "Diyafram tamamen açık: {x} – olabildiğince çok yıldız ışığı.",
+  "astroSh": "Pozlama {x} (NPF sınırı {y}) – daha uzun olursa yıldızlar çizgiye dönüşür.",
+  "astroIso": "ISO {x} – Samanyolu yeterince parlak olsun diye; gürültüyü sonra temizlersin.",
+  "astroWb": "Beyaz dengesi yaklaşık 4000 K – nötr, hafif mavi gece göğü.",
+  "astroFocus": "Odak sonsuzda: büyüteçle parlak bir yıldıza netle (AF değil, çifte değil).",
+  "astroTripod": "Tripod, zamanlayıcı 2–10 sn, sabitleme kapalı, RAW.",
+  "astroDark": "⚠ Çok karanlık: Samanyolu zor görünüyor – diyaframı aç, ISO'yu yükselt veya pozlamayı NPF sınırına kadar uzat.",
+  "astroBright": "⚠ Çok parlak: gökyüzü griye dönüyor – ISO'yu veya pozlama süresini düşür.",
+  "astroOk": "✓ Nokta yıldızlar: {x}, NPF sınırı {y} içinde.",
+  "astroTip": "Samanyolu: geniş açı objektif, f/2.8 veya daha açık, NPF sınırına kadar pozlama, ISO 3200–6400, şehir ışıklarından uzak aysız bir gece. Ön plandaki çifti kısa bir flaş veya zayıf bir LED ile aydınlat."
  },
  "extra": {
   "afHowS": "Monitörde herhangi bir yere tıkla (dokunmatik AF gibi) = AF noktası tam orada, ve odakla. Odak sonra kilitli kalır, konu hareket etse bile.",
@@ -130,7 +166,14 @@
   "focusRing": "Odak halkası",
   "afStale": "⚠ Odak {x} mesafede kilitli, konu {y} mesafede – yeniden odakla (monitöre tıkla).",
   "focusMode": "Odak modu",
-  "afModes": { "s": "Tek AF", "c": "Sürekli AF", "a": "Otomatik S/C", "f": "Tam zamanlı AF (video)", "dmf": "AF + manuel düzeltme", "mf": "Manuel" },
+  "afModes": {
+   "s": "Tek AF",
+   "c": "Sürekli AF",
+   "a": "Otomatik S/C",
+   "f": "Tam zamanlı AF (video)",
+   "dmf": "AF + manuel düzeltme",
+   "mf": "Manuel"
+  },
   "afSPhoto": "Odak bir kez kilitlenir – sakin portreler, çift ve grup fotoğrafları için ideal.",
   "afCPhoto": "Odak konuyu takip eder – giriş, ilk dans ve çocuklar için ideal.",
   "afSVideo": "Odak bir kez kilitlenir ve kalır – kimse hareket etmediğinde tripodda uygun.",
@@ -190,7 +233,12 @@
    "p-bay-sunset": "Gün batımında koy",
    "p-harbour-adriatic": "Adriyatik limanı"
   },
-  "bgGroups": { "wedding": "Tören", "indoor": "Kutlama & iç mekân", "nature": "Bahçe & doğa", "water": "Deniz & göl" },
+  "bgGroups": {
+   "wedding": "Tören",
+   "indoor": "Kutlama & iç mekân",
+   "nature": "Bahçe & doğa",
+   "water": "Deniz & göl"
+  },
   "recTime": "Kayıt süresi",
   "cardSlots": "Bu kameradaki kart yuvaları",
   "cardNeeds": "min. {x}",
@@ -203,18 +251,38 @@
   "markerTipOne": "Bu kamera aynı anda bir kadraj işaretçisi (aspect marker) gösterir",
   "roninModel": "Gimbal",
   "roninMode": "Gimbal modu",
-  "roninModes": { "lock": "Lock (yön sabit)", "pf": "PF – yatay takip", "ptf": "PTF – yatay + dikey takip", "fpv": "FPV – tüm eksenleri takip eder" },
+  "roninModes": {
+   "lock": "Lock (yön sabit)",
+   "pf": "PF – yatay takip",
+   "ptf": "PTF – yatay + dikey takip",
+   "fpv": "FPV – tüm eksenleri takip eder"
+  },
   "roninPayload": "Taşıma kapasitesi yaklaşık {x} kg'a kadar (kamera + objektif + aksesuar)",
   "roninTip": "Gimbal: yürürken yumuşak hareketler. IBIS normalde, E-stab kapalı – yoksa birbirleriyle çatışırlar",
   "roninEis": "⚠ Gimbalda E-stab: titremeye yol açabilir ve kadrajdan keser – kapatmak daha iyi",
   "fileFormat": "Dosya formatı",
   "mp4LiteTip": "MP4 (Lite): telefona hızlı paylaşım için daha küçük dosyalar (H.265), yoğun renk düzenleme için değil",
   "zebraNames": {
-   "pana": { "z1": "Zebra 1", "z2": "Zebra 2" },
-   "sony": { "z1": "Zebra seviyesi", "z2": "Custom (aralık)" },
-   "canon": { "z1": "Zebra 1 (aralık ±%5)", "z2": "Zebra 2 (aşırı pozlama)" },
-   "nikon": { "z1": "Parlaklık eşiği", "z2": "Orta ton aralığı" },
-   "generic": { "z1": "Zebra", "z2": "Zebra 2" }
+   "pana": {
+    "z1": "Zebra 1",
+    "z2": "Zebra 2"
+   },
+   "sony": {
+    "z1": "Zebra seviyesi",
+    "z2": "Custom (aralık)"
+   },
+   "canon": {
+    "z1": "Zebra 1 (aralık ±%5)",
+    "z2": "Zebra 2 (aşırı pozlama)"
+   },
+   "nikon": {
+    "z1": "Parlaklık eşiği",
+    "z2": "Orta ton aralığı"
+   },
+   "generic": {
+    "z1": "Zebra",
+    "z2": "Zebra 2"
+   }
   },
   "zebraTips": {
    "pana": "Lumix: Zebra 1 ve 2'nin her birinin kendi seviyesi var (%50–105), ör. Zebra 1 = %80 cilt, Zebra 2 = %100 parlak alanlar. Çizgiler farklı yönlerde",
@@ -230,7 +298,14 @@
   "frameAspect": "Oran",
   "frameColor": "Çerçeve rengi",
   "frameMask": "Maske",
-  "colors": { "white": "Beyaz", "yellow": "Sarı", "red": "Kırmızı", "green": "Yeşil", "blue": "Mavi", "black": "Siyah" },
+  "colors": {
+   "white": "Beyaz",
+   "yellow": "Sarı",
+   "red": "Kırmızı",
+   "green": "Yeşil",
+   "blue": "Mavi",
+   "black": "Siyah"
+  },
   "customMode": "Özel mod",
   "customSlot": "Mod",
   "customName": "Ad",
@@ -262,12 +337,30 @@
   "peaking": "Focus peaking",
   "peakingTip": "Kırmızı kenarlar = net. Odak dışı alanlar işaretsiz kalır",
   "guide": "Kadraj kılavuzu (sosyal medya / sinema)",
-  "guides": { "239": "2.39:1 sinema", "none": "Kılavuz yok", "9x16": "9:16 Reels / TikTok", "4x5": "4:5 Instagram", "1x1": "1:1 kare" },
+  "guides": {
+   "239": "2.39:1 sinema",
+   "none": "Kılavuz yok",
+   "9x16": "9:16 Reels / TikTok",
+   "4x5": "4:5 Instagram",
+   "1x1": "1:1 kare"
+  },
   "rec": "Kayıt & hareket",
   "motion": "Kamera hareketi",
-  "motions": { "static": "Tripod / sabit", "slow": "Yavaş pan", "fast": "Hızlı pan", "walk": "Elde, yürürken", "ronin": "Gimbalda (DJI Ronin)", "car": "Arabadan / hızlı drone" },
+  "motions": {
+   "static": "Tripod / sabit",
+   "slow": "Yavaş pan",
+   "fast": "Hızlı pan",
+   "walk": "Elde, yürürken",
+   "ronin": "Gimbalda (DJI Ronin)",
+   "car": "Arabadan / hızlı drone"
+  },
   "stab": "Sabitleme",
-  "stabs": { "off": "Kapalı", "ibis": "IBIS (sensör)", "eis": "IBIS + E-stab (kırpma ~1.1×)", "boost": "Güçlü E-stab (kırpma ~1.25×)" },
+  "stabs": {
+   "off": "Kapalı",
+   "ibis": "IBIS (sensör)",
+   "eis": "IBIS + E-stab (kırpma ~1.1×)",
+   "boost": "Güçlü E-stab (kırpma ~1.25×)"
+  },
   "readout": "Sensör okuma yaklaşık {x} ms",
   "globalShutter": "Global shutter: rolling shutter etkisi yok",
   "jello": "⚠ Rolling shutter: dikey çizgiler yaklaşık {x}° eğiliyor – daha yavaş pan yap veya crop/Full HD kullan (daha hızlı okuma)",
@@ -293,7 +386,11 @@
   "chClip": "patlama",
   "flashTech": "Flaş & deklanşör",
   "flash": "Flaş",
-  "flashModes": { "off": "Kapalı", "ttl": "TTL (dolgu flaşı)", "hss": "TTL + HSS (yüksek hızlı senkron)" },
+  "flashModes": {
+   "off": "Kapalı",
+   "ttl": "TTL (dolgu flaşı)",
+   "hss": "TTL + HSS (yüksek hızlı senkron)"
+  },
   "noFlash": "Bu kameranın flaş pabucu yok",
   "syncWarn": "⚠ {x}, flaş senkron hızı {y}'den hızlı – görüntüde siyah bant. HSS'yi aç veya daha yavaş enstantane kullan",
   "syncOk": "✓ Flaş senkronu {x} uygun",
@@ -301,7 +398,11 @@
   "fillTip": "Dolgu flaşı: arka planı normal pozla, doğal yüzler için flaş −1 ile −1.7 EV",
   "flashESh": "⚠ Elektronik deklanşörle flaş genellikle patlamaz",
   "shutterType": "Deklanşör",
-  "shutterTypes": { "mech": "Mekanik", "efc": "Elektronik ön perde", "e": "Elektronik (sessiz)" },
+  "shutterTypes": {
+   "mech": "Mekanik",
+   "efc": "Elektronik ön perde",
+   "e": "Elektronik (sessiz)"
+  },
   "banding": "⚠ Banding: LED/yapay ışık altında görüntüde yaklaşık {x} şerit – mekanik kullan veya en fazla 1/{y} s",
   "eRolling": "Elektronik deklanşör: okuma yaklaşık {x} ms – hızlı hareket eğilir",
   "eGlobal": "✓ Global shutter: banding yok, eğilme yok",
@@ -309,7 +410,13 @@
   "drOk": "✓ Kamera sahnenin kontrastını kaldırabiliyor",
   "drOver": "⚠ Sahne çok kontrastlı: yaklaşık {x} stop eksik – bracketing / HDR",
   "bracket": "Pozlama bracketing",
-  "brackets": { "off": "Kapalı", "3x1": "3 kare ±1 EV", "5x1": "5 kare ±1 EV", "3x2": "3 kare ±2 EV", "5x2": "5 kare ±2 EV" },
+  "brackets": {
+   "off": "Kapalı",
+   "3x1": "3 kare ±1 EV",
+   "5x1": "5 kare ±1 EV",
+   "3x2": "3 kare ±2 EV",
+   "5x2": "5 kare ±2 EV"
+  },
   "bracketTimes": "Süreler: {x}",
   "bracketGain": "✓ HDR birleştirmeden sonra +{x} stop aralık",
   "stars": "Nokta yıldızlar: 500 kuralı maks. {x} · NPF kuralı maks. {y}",

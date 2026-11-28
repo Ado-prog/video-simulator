@@ -782,3 +782,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 .status-bar .btn-noise { margin-left: auto; background: color-mix(in srgb, var(--ok) 85%, #000); }
 .status-bar .btn-noise + .btn-primary { margin-left: 0; }
 @media (max-width: 600px) { .status-bar .btn-noise { width: 100%; margin: 4px 0 0; } }
+
+/* subject picker next to the background picker */
+.subject-pick { background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); border-radius: 16px; padding: 6px 12px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.subject-pick select { flex: 1; min-width: 0; margin: 0; }

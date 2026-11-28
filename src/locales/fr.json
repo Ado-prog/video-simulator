@@ -43,7 +43,11 @@
   "nzHead": "Bruit numérique & ETTR",
   "nzOn": "Simuler le bruit",
   "nzEttr": "Aperçu ETTR : baissé en post-production",
-  "nzChip": { "low": "Bruit faible", "mid": "Bruit moyen", "high": "Bruit élevé" },
+  "nzChip": {
+   "low": "Bruit faible",
+   "mid": "Bruit moyen",
+   "high": "Bruit élevé"
+  },
   "nzOffChip": "Bruit désactivé",
   "nzStateOn": "Simulation du bruit activée : le bruit augmente avec l'ISO, le manque de lumière et la sous-exposition – en Log il se voit surtout dans les ombres.",
   "nzStateOff": "Simulation du bruit désactivée : l'image est plus propre qu'en réalité.",
@@ -59,8 +63,28 @@
   "safetyChip": "Canal de sécurité {x} dB",
   "camHead": "Réglages dans le menu de la caméra",
   "appHead": "Réglages dans le récepteur / l'app",
-  "camKeys": { "pattern": "Directivité", "f32": "Enregistrement 32 bits flottant", "ch4": "Enregistrement 4 canaux (secours)", "level": "Niveau d'enregistrement", "wind": "Réduction du bruit du vent", "rate": "Fréquence d'échantillonnage 48 / 96 kHz", "hp": "Volume du casque", "power": "Alimentation par la griffe" },
-  "appKeys": { "gain": "Gain", "hpf": "Filtre passe-haut", "f32": "32 bits flottant interne", "tc": "Timecode", "safety": "Piste de sécurité", "stereo": "Mono / Stéréo / Merged", "led": "Luminosité des LED", "nc": "Réduction de bruit", "rec": "Enregistrement interne", "fw": "Mise à jour du firmware" },
+  "camKeys": {
+   "pattern": "Directivité",
+   "f32": "Enregistrement 32 bits flottant",
+   "ch4": "Enregistrement 4 canaux (secours)",
+   "level": "Niveau d'enregistrement",
+   "wind": "Réduction du bruit du vent",
+   "rate": "Fréquence d'échantillonnage 48 / 96 kHz",
+   "hp": "Volume du casque",
+   "power": "Alimentation par la griffe"
+  },
+  "appKeys": {
+   "gain": "Gain",
+   "hpf": "Filtre passe-haut",
+   "f32": "32 bits flottant interne",
+   "tc": "Timecode",
+   "safety": "Piste de sécurité",
+   "stereo": "Mono / Stéréo / Merged",
+   "led": "Luminosité des LED",
+   "nc": "Réduction de bruit",
+   "rec": "Enregistrement interne",
+   "fw": "Mise à jour du firmware"
+  },
   "noiseTip": "NOISE CUT supprime le bruit constant (climatisation, ventilateurs) – en HI, les voix peuvent sonner un peu artificielles.",
   "windTip": "WIND CUT en HI coupe davantage les basses – bien dehors dans le vent, en intérieur les voix sonnent plus fines.",
   "micLimTip": "Le limiteur du micro attrape les crêtes fortes avant qu'elles n'atteignent la caméra (AUTO : seulement si nécessaire).",
@@ -117,7 +141,19 @@
   "phantomTip": "Nécessite une alimentation fantôme 48 V : sur la caméra seulement avec un adaptateur XLR (p. ex. DMW-XLR2, XLR-K3M) ou un enregistreur.",
   "phoneTip": "Ce système est conçu pour les smartphones – sur une caméra seulement avec un récepteur/adaptateur supplémentaire.",
   "rangeTip": "⚠ À {x} : proche de la limite de portée (les corps et les murs absorbent le signal) – active l'enregistrement interne de l'émetteur en secours.",
-  "approx": "Les valeurs sont approximatives, d'après les données des fabricants."
+  "approx": "Les valeurs sont approximatives, d'après les données des fabricants.",
+  "astroBtn": "🌌 Régler pour la Voie lactée",
+  "astroHead": "Voie lactée – ce qui a été réglé / ce que tu fais sur la caméra :",
+  "astroAp": "Diaphragme grand ouvert : {x} – le plus de lumière stellaire possible.",
+  "astroSh": "Pose {x} (limite NPF {y}) – plus longue, et les étoiles deviennent des traits.",
+  "astroIso": "ISO {x} – pour que la Voie lactée soit assez lumineuse ; le bruit se retire ensuite.",
+  "astroWb": "Balance des blancs vers 4000 K – ciel nocturne neutre, légèrement bleu.",
+  "astroFocus": "Mise au point à l'infini : avec la loupe, fais le point sur une étoile brillante (pas d'AF, pas sur le couple).",
+  "astroTripod": "Trépied, retardateur 2–10 s, stabilisation coupée, RAW.",
+  "astroDark": "⚠ Trop sombre : la Voie lactée se voit à peine – ouvre le diaphragme, monte l'ISO ou pose jusqu'à la limite NPF.",
+  "astroBright": "⚠ Trop clair : le ciel devient gris – baisse l'ISO ou le temps de pose.",
+  "astroOk": "✓ Étoiles ponctuelles : {x} est dans la limite NPF {y}.",
+  "astroTip": "Voie lactée : grand-angle, f/2.8 ou plus ouvert, pose jusqu'à la limite NPF, ISO 3200–6400, nuit sans lune loin des lumières de la ville. Éclaire le couple au premier plan avec un flash bref ou une LED faible."
  },
  "extra": {
   "afHowS": "Clique n'importe où sur le moniteur (comme l'AF tactile) = collimateur AF exactement là, et mise au point. La mise au point reste ensuite verrouillée, même si le sujet bouge.",
@@ -130,7 +166,14 @@
   "focusRing": "Bague de mise au point",
   "afStale": "⚠ Mise au point verrouillée à {x}, le sujet est à {y} – refais la mise au point (clic sur le moniteur).",
   "focusMode": "Mode de mise au point",
-  "afModes": { "s": "AF ponctuel", "c": "AF continu", "a": "Automatique S/C", "f": "AF permanent (vidéo)", "dmf": "AF + retouche manuelle", "mf": "Manuel" },
+  "afModes": {
+   "s": "AF ponctuel",
+   "c": "AF continu",
+   "a": "Automatique S/C",
+   "f": "AF permanent (vidéo)",
+   "dmf": "AF + retouche manuelle",
+   "mf": "Manuel"
+  },
   "afSPhoto": "La mise au point se verrouille une fois – idéal pour les portraits calmes, les photos de couple et de groupe.",
   "afCPhoto": "La mise au point suit le sujet – idéal pour l'entrée, la première danse et les enfants.",
   "afSVideo": "La mise au point se verrouille une fois et reste – bien sur trépied quand personne ne bouge.",
@@ -190,7 +233,12 @@
    "p-bay-sunset": "Baie au coucher du soleil",
    "p-harbour-adriatic": "Port de l'Adriatique"
   },
-  "bgGroups": { "wedding": "Cérémonie", "indoor": "Fête & intérieur", "nature": "Jardin & nature", "water": "Mer & lac" },
+  "bgGroups": {
+   "wedding": "Cérémonie",
+   "indoor": "Fête & intérieur",
+   "nature": "Jardin & nature",
+   "water": "Mer & lac"
+  },
   "recTime": "Durée d'enregistrement",
   "cardSlots": "Emplacements de carte de cette caméra",
   "cardNeeds": "min. {x}",
@@ -203,18 +251,38 @@
   "markerTipOne": "Cette caméra affiche un repère de cadrage (aspect marker) à la fois",
   "roninModel": "Stabilisateur",
   "roninMode": "Mode du stabilisateur",
-  "roninModes": { "lock": "Lock (direction fixe)", "pf": "PF – suit le panoramique", "ptf": "PTF – suit panoramique + inclinaison", "fpv": "FPV – suit tous les axes" },
+  "roninModes": {
+   "lock": "Lock (direction fixe)",
+   "pf": "PF – suit le panoramique",
+   "ptf": "PTF – suit panoramique + inclinaison",
+   "fpv": "FPV – suit tous les axes"
+  },
   "roninPayload": "Charge jusqu'à env. {x} kg (caméra + objectif + accessoires)",
   "roninTip": "Stabilisateur : mouvements fluides en marchant. IBIS sur normal, E-stab coupé – sinon ils se contrarient",
   "roninEis": "⚠ E-stab sur un stabilisateur : peut provoquer des tremblements et rogne le cadre – mieux vaut le couper",
   "fileFormat": "Format de fichier",
   "mp4LiteTip": "MP4 (Lite) : fichiers plus petits pour un partage rapide vers le téléphone (H.265), pas pour un étalonnage poussé",
   "zebraNames": {
-   "pana": { "z1": "Zébra 1", "z2": "Zébra 2" },
-   "sony": { "z1": "Niveau de zébra", "z2": "Personnalisé (plage)" },
-   "canon": { "z1": "Zébra 1 (plage ±5 %)", "z2": "Zébra 2 (surexposition)" },
-   "nikon": { "z1": "Seuil des hautes lumières", "z2": "Plage des tons moyens" },
-   "generic": { "z1": "Zébra", "z2": "Zébra 2" }
+   "pana": {
+    "z1": "Zébra 1",
+    "z2": "Zébra 2"
+   },
+   "sony": {
+    "z1": "Niveau de zébra",
+    "z2": "Personnalisé (plage)"
+   },
+   "canon": {
+    "z1": "Zébra 1 (plage ±5 %)",
+    "z2": "Zébra 2 (surexposition)"
+   },
+   "nikon": {
+    "z1": "Seuil des hautes lumières",
+    "z2": "Plage des tons moyens"
+   },
+   "generic": {
+    "z1": "Zébra",
+    "z2": "Zébra 2"
+   }
   },
   "zebraTips": {
    "pana": "Lumix : Zébra 1 et 2 chacun avec son niveau (50–105 %), p. ex. Zébra 1 = 80 % peau, Zébra 2 = 100 % hautes lumières. Les rayures vont dans des sens différents",
@@ -230,7 +298,14 @@
   "frameAspect": "Format",
   "frameColor": "Couleur du cadre",
   "frameMask": "Masque",
-  "colors": { "white": "Blanc", "yellow": "Jaune", "red": "Rouge", "green": "Vert", "blue": "Bleu", "black": "Noir" },
+  "colors": {
+   "white": "Blanc",
+   "yellow": "Jaune",
+   "red": "Rouge",
+   "green": "Vert",
+   "blue": "Bleu",
+   "black": "Noir"
+  },
   "customMode": "Mode personnalisé",
   "customSlot": "Mode",
   "customName": "Nom",
@@ -262,12 +337,30 @@
   "peaking": "Focus peaking",
   "peakingTip": "Contours rouges = net. Les zones floues restent sans marquage",
   "guide": "Guide de cadrage (réseaux / cinéma)",
-  "guides": { "239": "2.39:1 cinéma", "none": "Aucun guide", "9x16": "9:16 Reels / TikTok", "4x5": "4:5 Instagram", "1x1": "1:1 carré" },
+  "guides": {
+   "239": "2.39:1 cinéma",
+   "none": "Aucun guide",
+   "9x16": "9:16 Reels / TikTok",
+   "4x5": "4:5 Instagram",
+   "1x1": "1:1 carré"
+  },
   "rec": "Enregistrement & mouvement",
   "motion": "Mouvement de caméra",
-  "motions": { "static": "Trépied / fixe", "slow": "Panoramique lent", "fast": "Panoramique rapide", "walk": "À main levée, en marchant", "ronin": "Sur stabilisateur (DJI Ronin)", "car": "Depuis une voiture / drone rapide" },
+  "motions": {
+   "static": "Trépied / fixe",
+   "slow": "Panoramique lent",
+   "fast": "Panoramique rapide",
+   "walk": "À main levée, en marchant",
+   "ronin": "Sur stabilisateur (DJI Ronin)",
+   "car": "Depuis une voiture / drone rapide"
+  },
   "stab": "Stabilisation",
-  "stabs": { "off": "Arrêt", "ibis": "IBIS (capteur)", "eis": "IBIS + E-stab (recadrage ~1.1×)", "boost": "E-stab renforcé (recadrage ~1.25×)" },
+  "stabs": {
+   "off": "Arrêt",
+   "ibis": "IBIS (capteur)",
+   "eis": "IBIS + E-stab (recadrage ~1.1×)",
+   "boost": "E-stab renforcé (recadrage ~1.25×)"
+  },
   "readout": "Lecture du capteur env. {x} ms",
   "globalShutter": "Obturateur global : pas d'effet rolling shutter",
   "jello": "⚠ Rolling shutter : les lignes verticales penchent d'environ {x}° – fais un panoramique plus lent ou utilise le recadrage/Full HD (lecture plus rapide)",
@@ -293,7 +386,11 @@
   "chClip": "saturation",
   "flashTech": "Flash & obturateur",
   "flash": "Flash",
-  "flashModes": { "off": "Arrêt", "ttl": "TTL (flash d'appoint)", "hss": "TTL + HSS (synchro haute vitesse)" },
+  "flashModes": {
+   "off": "Arrêt",
+   "ttl": "TTL (flash d'appoint)",
+   "hss": "TTL + HSS (synchro haute vitesse)"
+  },
   "noFlash": "Cette caméra n'a pas de griffe flash",
   "syncWarn": "⚠ {x} est plus rapide que la vitesse de synchro flash {y} – bande noire dans l'image. Active le HSS ou utilise une vitesse plus lente",
   "syncOk": "✓ Synchro flash {x} correcte",
@@ -301,7 +398,11 @@
   "fillTip": "Flash d'appoint : expose le fond normalement, flash à −1 à −1,7 IL pour des visages naturels",
   "flashESh": "⚠ Avec l'obturateur électronique, le flash ne se déclenche généralement pas",
   "shutterType": "Obturateur",
-  "shutterTypes": { "mech": "Mécanique", "efc": "Premier rideau électronique", "e": "Électronique (silencieux)" },
+  "shutterTypes": {
+   "mech": "Mécanique",
+   "efc": "Premier rideau électronique",
+   "e": "Électronique (silencieux)"
+  },
   "banding": "⚠ Banding : sous lumière LED/artificielle, environ {x} bandes dans l'image – utilise le mécanique ou au plus 1/{y} s",
   "eRolling": "Obturateur électronique : lecture env. {x} ms – les mouvements rapides se déforment",
   "eGlobal": "✓ Obturateur global : ni banding ni déformation",
@@ -309,7 +410,13 @@
   "drOk": "✓ La caméra encaisse le contraste de la scène",
   "drOver": "⚠ Scène trop contrastée : il manque env. {x} IL – bracketing / HDR",
   "bracket": "Bracketing d'exposition",
-  "brackets": { "off": "Arrêt", "3x1": "3 vues ±1 IL", "5x1": "5 vues ±1 IL", "3x2": "3 vues ±2 IL", "5x2": "5 vues ±2 IL" },
+  "brackets": {
+   "off": "Arrêt",
+   "3x1": "3 vues ±1 IL",
+   "5x1": "5 vues ±1 IL",
+   "3x2": "3 vues ±2 IL",
+   "5x2": "5 vues ±2 IL"
+  },
   "bracketTimes": "Temps : {x}",
   "bracketGain": "✓ +{x} IL de plage après la fusion HDR",
   "stars": "Étoiles ponctuelles : règle des 500 max. {x} · règle NPF max. {y}",

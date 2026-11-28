@@ -185,6 +185,18 @@ export const micFx = (mic: Mic): MicFx | null => MIC_FX[mic.id] ?? null;
 export const lowCutDb = (hz: number) => (hz <= 0 ? 0 : hz < 90 ? 8 : hz < 130 ? 11 : hz < 180 ? 14 : 16);
 
 const de = {
+  astroBtn: "🌌 Für die Milchstraße einstellen",
+  astroHead: "Milchstraße – das wurde eingestellt / das machst du an der Kamera:",
+  astroAp: "Blende ganz auf: {x} – so viel Sternenlicht wie möglich.",
+  astroSh: "Belichtung {x} (NPF-Grenze {y}) – länger, und die Sterne werden zu Strichen.",
+  astroIso: "ISO {x} – damit die Milchstraße hell genug wird; das Rauschen entfernst du später.",
+  astroWb: "Weißabgleich etwa 4000 K – neutraler, leicht blauer Nachthimmel.",
+  astroFocus: "Fokus auf unendlich: mit Lupe auf einen hellen Stern scharfstellen (nicht AF, nicht auf das Paar).",
+  astroTripod: "Stativ, Selbstauslöser 2–10 s, Bildstabilisator aus, RAW.",
+  astroDark: "⚠ Zu dunkel: die Milchstraße kommt kaum – Blende auf, ISO höher oder Belichtung bis zur NPF-Grenze.",
+  astroBright: "⚠ Zu hell: der Himmel wird grau – ISO oder Belichtungszeit runter.",
+  astroOk: "✓ Punktförmige Sterne: {x} liegt innerhalb der NPF-Grenze {y}.",
+  astroTip: "Milchstraße: Weitwinkel, Blende f/2.8 oder offener, Belichtung bis zur NPF-Grenze, ISO 3200–6400, mondlose Nacht weit weg von Stadtlicht. Paar im Vordergrund mit kurzem Blitz oder schwachem LED-Licht aufhellen.",
   nzBtn: "Rauschen minimieren",
   nzmHead: "Weniger Rauschen – das wurde gemacht / das machst du an der Kamera:",
   nzmBase: "ISO auf den Basis-ISO {x} – dort rauscht die Kamera am wenigsten.",
@@ -265,6 +277,18 @@ const de = {
 type Txt = typeof de;
 
 const bs: Txt = {
+  astroBtn: "🌌 Podesi za Mliječni put",
+  astroHead: "Mliječni put – ovo je podešeno / ovo radiš na kameri:",
+  astroAp: "Blenda potpuno otvorena: {x} – što više svjetla zvijezda.",
+  astroSh: "Ekspozicija {x} (NPF granica {y}) – duže od toga i zvijezde postaju crte.",
+  astroIso: "ISO {x} – da Mliječni put bude dovoljno svijetao; šum skidaš kasnije.",
+  astroWb: "Balans bijele oko 4000 K – neutralno, blago plavo noćno nebo.",
+  astroFocus: "Fokus na beskonačno: s lupom izoštri na jednu svijetlu zvijezdu (ne AF, ne na mladence).",
+  astroTripod: "Stativ, samookidač 2–10 s, stabilizator isključen, RAW.",
+  astroDark: "⚠ Pretamno: Mliječni put se jedva vidi – otvori blendu, povećaj ISO ili produži ekspoziciju do NPF granice.",
+  astroBright: "⚠ Presvijetlo: nebo postaje sivo – smanji ISO ili vrijeme ekspozicije.",
+  astroOk: "✓ Zvijezde kao tačkice: {x} je unutar NPF granice {y}.",
+  astroTip: "Mliječni put: širokougaoni objektiv, blenda f/2.8 ili otvorenije, ekspozicija do NPF granice, ISO 3200–6400, noć bez mjeseca daleko od gradskog svjetla. Mladence u prvom planu osvijetli kratkim blicem ili slabim LED svjetlom.",
   nzBtn: "Smanji šum",
   nzmHead: "Manje šuma – ovo je urađeno / ovo radiš na kameri:",
   nzmBase: "ISO na bazni ISO {x} – tu kamera ima najmanje šuma.",
@@ -344,6 +368,18 @@ const bs: Txt = {
 };
 
 const en: Txt = {
+  astroBtn: "🌌 Set up for the Milky Way",
+  astroHead: "Milky Way – this was set / this is what you do on the camera:",
+  astroAp: "Aperture wide open: {x} – as much starlight as possible.",
+  astroSh: "Exposure {x} (NPF limit {y}) – any longer and the stars turn into lines.",
+  astroIso: "ISO {x} – so the Milky Way gets bright enough; remove the noise later.",
+  astroWb: "White balance about 4000 K – a neutral, slightly blue night sky.",
+  astroFocus: "Focus at infinity: magnify and focus on a bright star (no AF, not on the couple).",
+  astroTripod: "Tripod, self-timer 2–10 s, stabiliser off, RAW.",
+  astroDark: "⚠ Too dark: the Milky Way barely shows – open the aperture, raise ISO or expose up to the NPF limit.",
+  astroBright: "⚠ Too bright: the sky turns grey – lower the ISO or the exposure time.",
+  astroOk: "✓ Pin-point stars: {x} is within the NPF limit {y}.",
+  astroTip: "Milky Way: wide-angle lens, f/2.8 or wider, exposure up to the NPF limit, ISO 3200–6400, a moonless night far from city lights. Light the couple in the foreground with a short flash or a dim LED.",
   nzBtn: "Minimise noise",
   nzmHead: "Less noise – this was done / this is what you do on the camera:",
   nzmBase: "ISO set to the base ISO {x} – that's where the camera is cleanest.",
@@ -424,6 +460,18 @@ const en: Txt = {
 
 const sr: Txt = {
   ...bs,
+  astroBtn: "🌌 Podesi za Mlečni put",
+  astroHead: "Mlečni put – ovo je podešeno / ovo radiš na kameri:",
+  astroAp: "Blenda potpuno otvorena: {x} – što više svetla zvezda.",
+  astroSh: "Ekspozicija {x} (NPF granica {y}) – duže od toga i zvezde postaju crte.",
+  astroIso: "ISO {x} – da Mlečni put bude dovoljno svetao; šum skidaš kasnije.",
+  astroWb: "Balans bele oko 4000 K – neutralno, blago plavo noćno nebo.",
+  astroFocus: "Fokus na beskonačno: sa lupom izoštri na jednu svetlu zvezdu (ne AF, ne na mladence).",
+  astroTripod: "Stativ, samookidač 2–10 s, stabilizator isključen, RAW.",
+  astroDark: "⚠ Pretamno: Mlečni put se jedva vidi – otvori blendu, povećaj ISO ili produži ekspoziciju do NPF granice.",
+  astroBright: "⚠ Presvetlo: nebo postaje sivo – smanji ISO ili vreme ekspozicije.",
+  astroOk: "✓ Zvezde kao tačkice: {x} je unutar NPF granice {y}.",
+  astroTip: "Mlečni put: širokougaoni objektiv, blenda f/2.8 ili otvorenije, ekspozicija do NPF granice, ISO 3200–6400, noć bez meseca daleko od gradskog svetla. Mladence u prvom planu osvetli kratkim blicem ili slabim LED svetlom.",
   nzmRaise: "Malo svetla: ISO na {x} – što niže, ali dovoljno svetlo.",
   nzmSecond: "Malo svetla: ISO na drugi bazni ISO {x} (Dual Native) – čistije nego ISO malo ispod toga.",
   nzmOpen: "Blenda otvorena na {x} – više svetla na senzor (ali manja dubinska oštrina).",

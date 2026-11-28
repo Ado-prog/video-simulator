@@ -93,7 +93,7 @@ export function sensorDR(sensorKey: string) {
 /** Contrast of each light scene in stops (brightest highlight to darkest detail). */
 export const SCENE_DR: Record<string, number> = {
   summer: 14, spring: 13, autumn: 12, winter: 15, overcast: 10,
-  golden: 15, blue: 13, night: 16, hall: 12, disco: 15,
+  golden: 15, blue: 13, night: 16, astro: 13, hall: 12, disco: 15,
 };
 
 /** Pixel pitch in µm. */

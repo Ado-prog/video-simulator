@@ -205,8 +205,9 @@ export default function App() {
   const [lightK, setLightK] = useState(scene.kelvin);
   const [backdropId, setBackdropId] = useState("p-garden-sea");
   const bd = BACKDROPS[backdropId];
-  const viewPalette = bd ? { ...scene.palette, ...bd.palette } : scene.palette;
-  const backdropKind: BackdropKind = bd ? bd.kind : scene.palette.indoor ? "curtain" : "trees";
+  const astroScene = sceneId === "astro"; // starry sky: drawn landscape under the Milky Way, photo backgrounds don't fit
+  const viewPalette = bd && !astroScene ? { ...scene.palette, ...bd.palette } : scene.palette;
+  const backdropKind: BackdropKind = bd && !astroScene ? bd.kind : scene.palette.indoor ? "curtain" : "trees";
   const selectScene = (id: string) => {
     setSceneId(id);
     const s = SCENES.find((x) => x.id === id);
@@ -443,7 +444,10 @@ export default function App() {
   const pitch = pixelPitch(sensor.width, sensor.height, facts.mp);
   const rule500 = 500 / (focal * crop);
   const npf = (35 * aperture + 30 * pitch) / focal;
-  const starScene = sceneId === "night" || sceneId === "blue";
+  const starScene = sceneId === "night" || sceneId === "blue" || sceneId === "astro";
+  // star trail on the monitor: real sky motion (15"/s) in screen pixels, made visible as soon as the NPF limit is passed
+  const hfovDeg = (2 * Math.atan(sensor.width / 2 / focal) * 180) / Math.PI;
+  const trailPx = astroScene ? Math.max(effShutter > npf ? (effShutter / npf - 1) * 2.4 : 0, (0.00418 * effShutter * 0.85 * 320) / hfovDeg) : 0;
   const flicker = isVideo && scene.palette.indoor && !isFlickerSafe(shutter, mains);
   const ideal = shutter180(vSystem, fps);
   const on180 = Math.abs(Math.log2(shutter / ideal)) < 0.2;
@@ -486,6 +490,36 @@ export default function App() {
     if (activeLog) lines.push(fill(fxx.exLog, activeLog.name, minIso));
     lines.push(fxx.exCheckV);
     setExposeMsg(lines);
+  };
+
+  // Milky Way preset: widest aperture, shutter at the NPF limit, ISO for a correct exposure, ~4000 K, focus at infinity
+  const milkyWay = () => {
+    const fxx = fxText(lang);
+    const ap = apMin;
+    setAperture(ap);
+    const npfAp = (35 * ap + 30 * pitch) / focal;
+    const ts = [...SHUTTER_SPEEDS].reverse().find((v) => v <= npfAp + 1e-6 && v <= 30) ?? 1;
+    setPhotoShutter(ts);
+    setExpMode("M");
+    setNdId("none");
+    const ev = scene.ev + boost;
+    const isoNeed = 100 * Math.pow(2, cameraEV(ap, ts, 100) - ev);
+    const iso = nearestIso(Math.min(Math.max(isoNeed, 800), 12800), 100);
+    setPhotoIsoAuto(false);
+    setPhotoIso(iso);
+    setWbMode("kelvin");
+    setWbK(4000);
+    setLensM(D_MAX);
+    const lines = [
+      fill(fxx.astroAp, `f/${ap}`),
+      fill(fxx.astroSh, formatShutter(ts), formatShutter(npfAp)),
+      fill(fxx.astroIso, iso),
+      fxx.astroWb,
+      fxx.astroFocus,
+      fxx.astroTripod,
+    ];
+    if (isoNeed > 12800) lines.push(fxx.astroDark);
+    setExposeMsg(lines, fxx.astroHead);
   };
 
   const ndAtMost = (stops: number) => {
@@ -1082,12 +1116,6 @@ export default function App() {
             </div>
             {aperture > diffractionAt && <p className="warn">{fill(t.diffraction, diffractionAt.toFixed(1))}</p>}
 
-            <label htmlFor="subject">{t.subject}</label>
-            <select {...sel("subject")} value={subject} onChange={(e) => setSubject(e.target.value as SubjectKind)}>
-              {(["person", "couple", "group1", "group2", "group3"] as const).map((k) => (
-                <option key={k} value={k}>{t.subjects[k]}</option>
-              ))}
-            </select>
             {g_focus}
           </fieldset>
     </>
@@ -1615,6 +1643,14 @@ export default function App() {
               <>
                 <p className="note">{fill(t.stars, formatShutter(rule500), formatShutter(npf))}</p>
                 {effShutter > npf && effShutter >= 1 && starScene && <p className="warn">{fill(t.starsWarn, formatShutter(effShutter))}</p>}
+                {astroScene && (
+                  <>
+                    {effShutter <= npf ? <p className="ok">{fill(fxIso.astroOk, formatShutter(effShutter), formatShutter(npf))}</p> : null}
+                    {exposureDelta < -1 ? <p className="warn">{fxIso.astroDark}</p> : exposureDelta > 1.2 ? <p className="warn">{fxIso.astroBright}</p> : null}
+                    <p className="note">{fxIso.astroTip}</p>
+                    <button type="button" className="btn-primary" onClick={milkyWay}>{fxIso.astroBtn}</button>
+                  </>
+                )}
               </>
             )}
             {effShutter >= 0.5 && <p className="note">{fill(t.longExp, formatShutter(effShutter))}</p>}
@@ -2170,7 +2206,8 @@ export default function App() {
             palette={viewPalette}
             backdrop={backdropKind}
             illu={ILLU}
-            photo={bd?.photo ? `./${bd.photo}` : undefined}
+            photo={bd?.photo && !astroScene ? `./${bd.photo}` : undefined}
+            astro={astroScene ? { trailPx } : undefined}
             exposureDelta={shownDelta}
             cast={cast}
             grain={noiseOn ? noiseAmt : 0}
@@ -2234,6 +2271,14 @@ export default function App() {
               <ol>{exposeMsg.lines.map((l, i) => <li key={i}>{l}</li>)}</ol>
             </div>
           )}
+          <div className="subject-pick">
+            <label htmlFor="subject" className="bg-picker-label">{t.subject}</label>
+            <select {...sel("subject")} value={subject} onChange={(e) => setSubject(e.target.value as SubjectKind)}>
+              {(["person", "couple", "group1", "group2", "group3"] as const).map((k) => (
+                <option key={k} value={k}>{t.subjects[k]}</option>
+              ))}
+            </select>
+          </div>
           <details className="bg-picker">
             <summary>
               <span className="bg-picker-label">{t.backdrop}</span>

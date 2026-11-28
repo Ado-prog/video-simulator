@@ -126,6 +126,23 @@ export const SCENES: LightScene[] = [
     }),
   },
   {
+    // dark sky without moon: Milky Way at about f/2.8, 20 s, ISO 3200
+    id: "astro",
+    ev: -6.5,
+    kelvin: 4000,
+    palette: outdoor({
+      skyTop: "#03050c",
+      skyBottom: "#0b1226",
+      groundTop: "#07090a",
+      groundBottom: "#030404",
+      hills: "#05070c",
+      trees: ["#040605", "#050806", "#030504"],
+      trunk: "#030303",
+      leaves: ["#040605", "#050806"],
+      lightsOpacity: 0,
+    }),
+  },
+  {
     id: "hall",
     ev: 7,
     kelvin: 3200,
@@ -165,7 +182,8 @@ export const SCENES: LightScene[] = [
 
 export const SHUTTER_SPEEDS = [
   1 / 8000, 1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 60,
-  1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4, 8, 15, 30,
+  1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4, 6, 8, 10, 13, 15, 20, 25, 30,
+  60, 120, 300, 900, 1800, // long exposures and star trails
 ];
 
 export const ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400, 204800, 409600];
@@ -174,6 +192,7 @@ export const WB_MODES = ["auto", "daylight", "cloudy", "tungsten", "kelvin"] as 
 export type WbMode = (typeof WB_MODES)[number];
 
 export function formatShutter(t: number) {
+  if (t >= 60) return `${Math.round(t / 60)} min`;
   if (t >= 1) return `${Math.round(t * 10) / 10}"`;
   const d = 1 / t;
   const nice = d >= 100 ? Math.round(d / 10) * 10 : Math.round(d);
