@@ -144,7 +144,8 @@ const BASE = {
       "couple": "Brautpaar",
       "group1": "Gruppe – 1 Reihe",
       "group2": "Gruppe – 2 Reihen",
-      "group3": "Gruppe – 3 Reihen"
+      "group3": "Gruppe – 3 Reihen",
+      "sky": "Nachthimmel – Sterne / Milchstraße"
     },
     "audio": "Ton",
     "mic": "Mikrofon",
@@ -310,7 +311,8 @@ const BASE = {
       "couple": "Mladenci",
       "group1": "Grupa – 1 red",
       "group2": "Grupa – 2 reda",
-      "group3": "Grupa – 3 reda"
+      "group3": "Grupa – 3 reda",
+      "sky": "Nebo – zvijezde / Mliječni put"
     },
     "audio": "Zvuk",
     "mic": "Mikrofon",
@@ -476,7 +478,8 @@ const BASE = {
       "couple": "Mladenci",
       "group1": "Grupa – 1 red",
       "group2": "Grupa – 2 reda",
-      "group3": "Grupa – 3 reda"
+      "group3": "Grupa – 3 reda",
+      "sky": "Nebo – zvezde / Mlečni put"
     },
     "audio": "Zvuk",
     "mic": "Mikrofon",
@@ -642,7 +645,8 @@ const BASE = {
       "couple": "Nusja dhe dhëndri",
       "group1": "Grup – 1 rresht",
       "group2": "Grup – 2 rreshta",
-      "group3": "Grup – 3 rreshta"
+      "group3": "Grup – 3 rreshta",
+      "sky": "Qielli – yje / Rruga e Qumështit"
     },
     "audio": "Zëri",
     "mic": "Mikrofoni",
@@ -799,7 +803,8 @@ const BASE = {
       "couple": "Couple",
       "group1": "Group – 1 row",
       "group2": "Group – 2 rows",
-      "group3": "Group – 3 rows"
+      "group3": "Group – 3 rows",
+      "sky": "Night sky – stars / Milky Way"
     },
     "audio": "Audio",
     "mic": "Microphone",
@@ -965,7 +970,8 @@ const BASE = {
       "couple": "Gelin ve damat",
       "group1": "Grup – 1 sıra",
       "group2": "Grup – 2 sıra",
-      "group3": "Grup – 3 sıra"
+      "group3": "Grup – 3 sıra",
+      "sky": "Gece göğü – yıldızlar / Samanyolu"
     },
     "audio": "Ses",
     "mic": "Mikrofon",
@@ -1131,7 +1137,8 @@ const BASE = {
       "couple": "Novios",
       "group1": "Grupo – 1 fila",
       "group2": "Grupo – 2 filas",
-      "group3": "Grupo – 3 filas"
+      "group3": "Grupo – 3 filas",
+      "sky": "Cielo nocturno – estrellas / Vía Láctea"
     },
     "audio": "Audio",
     "mic": "Micrófono",
@@ -1297,7 +1304,8 @@ const BASE = {
       "couple": "Mariés",
       "group1": "Groupe – 1 rang",
       "group2": "Groupe – 2 rangs",
-      "group3": "Groupe – 3 rangs"
+      "group3": "Groupe – 3 rangs",
+      "sky": "Ciel nocturne – étoiles / Voie lactée"
     },
     "audio": "Son",
     "mic": "Micro",
@@ -1463,7 +1471,8 @@ const BASE = {
       "couple": "Молодожёны",
       "group1": "Группа – 1 ряд",
       "group2": "Группа – 2 ряда",
-      "group3": "Группа – 3 ряда"
+      "group3": "Группа – 3 ряда",
+      "sky": "Ночное небо – звёзды / Млечный Путь"
     },
     "audio": "Звук",
     "mic": "Микрофон",
@@ -1629,7 +1638,8 @@ const BASE = {
       "couple": "新郎新婦",
       "group1": "グループ – 1列",
       "group2": "グループ – 2列",
-      "group3": "グループ – 3列"
+      "group3": "グループ – 3列",
+      "sky": "夜空 – 星 / 天の川"
     },
     "audio": "音声",
     "mic": "マイク",
@@ -1795,7 +1805,8 @@ const BASE = {
       "couple": "新人",
       "group1": "合影 – 1 排",
       "group2": "合影 – 2 排",
-      "group3": "合影 – 3 排"
+      "group3": "合影 – 3 排",
+      "sky": "夜空 – 星星 / 银河"
     },
     "audio": "音频",
     "mic": "麦克风",
@@ -1961,7 +1972,8 @@ const BASE = {
       "couple": "신랑신부",
       "group1": "단체 – 1열",
       "group2": "단체 – 2열",
-      "group3": "단체 – 3열"
+      "group3": "단체 – 3열",
+      "sky": "밤하늘 – 별 / 은하수"
     },
     "audio": "오디오",
     "mic": "마이크",

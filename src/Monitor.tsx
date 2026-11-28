@@ -13,7 +13,7 @@ const EYE = 1.5; // camera height
 /** A click on the monitor: the row and figure hit (-1 = background) and the AF box in screen units. */
 export type AfHit = { row: number; fig: number; x: number; y: number; w: number; h: number; distM?: number };
 
-export type SubjectKind = "person" | "couple" | "group1" | "group2" | "group3";
+export type SubjectKind = "person" | "couple" | "group1" | "group2" | "group3" | "sky";
 
 /** Distance between rows in a group photo, metres. */
 export const ROW_GAP = 0.8;
@@ -58,6 +58,7 @@ function person(i: number, x: number, dress: boolean, extra: Partial<Figure> = {
 }
 
 function rows(kind: SubjectKind): Row[] {
+  if (kind === "sky") return [{ offset: 0, figures: [] }]; // night sky only, nobody in the frame
   if (kind === "person") return [{ offset: 0, figures: [person(0, 0, false, { tone: "#2c3340", h: 1.78 })] }];
   if (kind === "couple")
     return [
@@ -905,7 +906,7 @@ export default function Monitor(p: Props) {
       }
       return { x: pt.x - pt.w / 2, y: pt.y - pt.h / 2, w: pt.w, h: pt.h };
     }
-    if (afRow < 0) return { x: W * 0.41, y: H * 0.18, w: W * 0.18, h: H * 0.16 };
+    if (afRow < 0 || p.subject === "sky") return { x: W * 0.41, y: H * 0.18, w: W * 0.18, h: H * 0.16 };
     const row = subjRows[afRow];
     const dr = d + row.offset;
     const rTall = Math.max(...row.figures.map((f) => f.h));

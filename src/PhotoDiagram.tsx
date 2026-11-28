@@ -83,7 +83,9 @@ export default function PhotoDiagram(p: Props) {
 
   // one silhouette per row (two for a couple), side view
   const people: { m: number; h: number; dx: number; dress?: boolean }[] = [];
-  if (p.subject === "couple") {
+  if (p.subject === "sky") {
+    // nobody in the frame
+  } else if (p.subject === "couple") {
     people.push({ m: p.subjectM, h: 1.82, dx: -6 }, { m: p.subjectM, h: 1.66, dx: 8, dress: true });
   } else if (p.subject === "person") {
     people.push({ m: p.subjectM, h: 1.78, dx: 0 });
@@ -125,7 +127,9 @@ export default function PhotoDiagram(p: Props) {
           (() => {
             // one picture per row; the couple is a single picture
             const list =
-              p.subject === "couple"
+              p.subject === "sky"
+                ? []
+                : p.subject === "couple"
                 ? [{ m: p.subjectM, h: 1.84, pic: SIDE.couple }]
                 : p.subject === "person"
                 ? [{ m: p.subjectM, h: 1.82, pic: SIDE.groom }]

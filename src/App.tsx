@@ -2273,8 +2273,12 @@ export default function App() {
           )}
           <div className="subject-pick">
             <label htmlFor="subject" className="bg-picker-label">{t.subject}</label>
-            <select {...sel("subject")} value={subject} onChange={(e) => setSubject(e.target.value as SubjectKind)}>
-              {(["person", "couple", "group1", "group2", "group3"] as const).map((k) => (
+            <select {...sel("subject")} value={subject} onChange={(e) => {
+              const v = e.target.value as SubjectKind;
+              setSubject(v);
+              if (v === "sky") { selectScene("astro"); setLensM(D_MAX); }
+            }}>
+              {(["person", "couple", "group1", "group2", "group3", "sky"] as const).map((k) => (
                 <option key={k} value={k}>{t.subjects[k]}</option>
               ))}
             </select>
