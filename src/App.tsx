@@ -356,7 +356,10 @@ export default function App() {
 
   // ── Flash, shutter type, bracketing (photo)
   const [flashMode, setFlashMode] = useState<"off" | "ttl" | "hss">("off");
-  const [shutterType, setShutterType] = useState<"mech" | "efc" | "e">("mech");
+  const [shutterPick, setShutterType] = useState<"mech" | "efc" | "e">("mech");
+  // only the shutter types this body really has (e.g. Z8/Z9, S9, A9 III: electronic only; R8/R50: no full mechanical)
+  const shutterOpts = factsFor(camera).shutters ?? (["mech", "efc", "e"] as const);
+  const shutterType = shutterOpts.includes(shutterPick) ? shutterPick : shutterOpts[0];
   const [bracketId, setBracketId] = useState<"off" | "3x1" | "5x1" | "3x2" | "5x2">("off");
 
   // ── Sun planner
@@ -415,7 +418,7 @@ export default function App() {
   const effIso = isVideo ? (isoAuto ? auto.iso : Math.max(iso, lowestIso)) : pIso;
   const exposureDelta = sceneEV - cameraEV(aperture, effShutter, effIso);
   const shakeLimit = Math.max(1, Math.round((focal * crop) / (lfx?.ois && lensOis ? 4 : 1))); // lens OIS ≈ 2 stops
-  const shakeRisk = !isVideo && effShutter > 1 / shakeLimit;
+  const shakeRisk = !isVideo && !astroScene && effShutter > 1 / shakeLimit; // night sky: always on a tripod
   const camWbK = whiteBalanceKelvin(wbMode, lightK, wbK);
   const cast = colorCast(lightK, camWbK);
   const dualIso = isVideo && activeLog && facts.dualIso && facts.dualIso.length > 1 ? facts.dualIso : null;
@@ -762,7 +765,7 @@ export default function App() {
     expMode, focusPhoto, focusVideo, photoShutter, photoIso, photoIsoAuto, photoIsoCap, photoMinShutter, ndId, vnd, cplOn, cplRot, uvOn,
     subject,
     zebraMode, zebraLevels, falseColor, wfmOn, wfmType, histogram, peaking, frameOn, frameMarkers, frameMask,
-    motion, roninId, roninMode, stab, timelineFps, resId, codecId, containerId, flashMode, shutterType, bracketId,
+    motion, roninId, roninMode, stab, timelineFps, resId, codecId, containerId, flashMode, shutterType: shutterPick, bracketId,
     micId, channelMode, sourceId, gain, autoLevel, limiter, lowCut, float32, patternId, noiseCancel, safetyOn, onboard, micLc, micPad, micStep, micBoost, micNc, micLimSw, micDial, noiseOn, ettrPost, dualMode, lensOis, lensMfSw, lensLim,
   });
   const setters = {
@@ -1604,7 +1607,7 @@ export default function App() {
               <div>
                 <label htmlFor="shuttertype">{t.shutterType}</label>
                 <select {...sel("shuttertype")} value={shutterType} onChange={(e) => setShutterType(e.target.value as typeof shutterType)}>
-                  {(["mech", "efc", "e"] as const).map((k) => (
+                  {shutterOpts.map((k) => (
                     <option key={k} value={k}>{t.shutterTypes[k]}</option>
                   ))}
                 </select>
@@ -1621,7 +1624,7 @@ export default function App() {
                   <p className="note">{t.hssNote}</p>
                 )}
                 <p className="note">{t.fillTip}</p>
-                {shutterType === "e" && <p className="warn">{t.flashESh}</p>}
+                {shutterType === "e" && !facts.eFlash && <p className="warn">{t.flashESh}</p>}
               </>
             )}
             {shutterType === "e" &&

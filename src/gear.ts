@@ -336,14 +336,19 @@ export function logProfilesFor(cam: Camera | undefined): LogProfile[] {
   switch (cam.brand) {
     case "Panasonic":
       // ARRI LogC3 is a paid firmware upgrade on these bodies
+      // GH6: V-Log from ISO 250 (no dual native ISO in V-Log)
+      if (cam.id === "pana-gh6") return [lp("V-Log", 250)];
       return ["pana-s1ii", "pana-s1rii", "pana-s5ii", "pana-s5iix", "pana-s9", "pana-gh7"].includes(cam.id)
         ? [lp("V-Log", cam.sensor === MFT ? 500 : cam.id === "pana-s1rii" ? 200 : 640), lp("ARRI LogC3", cam.sensor === MFT ? 500 : cam.id === "pana-s1rii" ? 200 : 640)]
         : [lp("V-Log", cam.sensor === MFT ? 500 : 640)];
     case "Sony": {
-      const low = ["sony-fx3", "sony-a7siii", "sony-zve1"].includes(cam.id) ? 640 : 800;
+      // A9 III (global shutter): S-Log3 starts at ISO 2000
+      const low = ["sony-a7siii", "sony-zve1"].includes(cam.id) ? 640 : cam.id === "sony-a9iii" ? 2000 : 800;
       return [lp("S-Log3", low), lp("S-Log2", low)];
     }
     case "Canon":
+      // R10 and R50 have no C-Log (only HDR PQ)
+      if (cam.id === "canon-r10" || cam.id === "canon-r50") return [];
       return ["canon-r5ii", "canon-r1"].includes(cam.id)
         ? [lp("C-Log3", 800), lp("C-Log2", 800)]
         : [lp("C-Log3", 800)];
