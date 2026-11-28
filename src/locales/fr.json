@@ -231,13 +231,18 @@
    "p-palm-house": "Serre à palmiers",
    "p-vineyard-danube": "Vignoble au bord du Danube",
    "p-bay-sunset": "Baie au coucher du soleil",
-   "p-harbour-adriatic": "Port de l'Adriatique"
+   "p-harbour-adriatic": "Port de l'Adriatique",
+   "p-mw-alps": "Refuge du Blümlisalp & Voie lactée",
+   "p-mw-dunes": "Voie lactée sur les dunes",
+   "p-mw-desert": "Voie lactée dans le désert",
+   "p-star-trails": "Filés d'étoiles autour de la Polaire"
   },
   "bgGroups": {
    "wedding": "Cérémonie",
    "indoor": "Fête & intérieur",
    "nature": "Jardin & nature",
-   "water": "Mer & lac"
+   "water": "Mer & lac",
+   "sky": "Ciel étoilé"
   },
   "recTime": "Durée d'enregistrement",
   "cardSlots": "Emplacements de carte de cette caméra",

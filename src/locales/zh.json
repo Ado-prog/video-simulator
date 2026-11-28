@@ -231,13 +231,18 @@
    "p-palm-house": "棕榈温室",
    "p-vineyard-danube": "多瑙河畔葡萄园",
    "p-bay-sunset": "日落海湾",
-   "p-harbour-adriatic": "亚得里亚海港口"
+   "p-harbour-adriatic": "亚得里亚海港口",
+   "p-mw-alps": "布吕姆利斯阿尔卑小屋与银河",
+   "p-mw-dunes": "沙丘上空的银河",
+   "p-mw-desert": "沙漠中的银河",
+   "p-star-trails": "围绕北极星的星轨"
   },
   "bgGroups": {
    "wedding": "仪式",
    "indoor": "派对与室内",
    "nature": "花园与自然",
-   "water": "海与湖"
+   "water": "海与湖",
+   "sky": "星空"
   },
   "recTime": "录制时间",
   "cardSlots": "这台相机的卡槽",

@@ -231,13 +231,18 @@
    "p-palm-house": "야자 온실",
    "p-vineyard-danube": "도나우강 포도밭",
    "p-bay-sunset": "노을 진 만",
-   "p-harbour-adriatic": "아드리아해 항구"
+   "p-harbour-adriatic": "아드리아해 항구",
+   "p-mw-alps": "블륌리스알프 산장과 은하수",
+   "p-mw-dunes": "모래언덕 위 은하수",
+   "p-mw-desert": "사막의 은하수",
+   "p-star-trails": "북극성 주위의 별 궤적"
   },
   "bgGroups": {
    "wedding": "예식",
    "indoor": "파티 & 실내",
    "nature": "정원 & 자연",
-   "water": "바다 & 호수"
+   "water": "바다 & 호수",
+   "sky": "별이 빛나는 하늘"
   },
   "recTime": "녹화 시간",
   "cardSlots": "이 카메라의 카드 슬롯",

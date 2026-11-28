@@ -231,13 +231,18 @@
    "p-palm-house": "ヤシの温室",
    "p-vineyard-danube": "ドナウ川沿いのブドウ畑",
    "p-bay-sunset": "夕暮れの入り江",
-   "p-harbour-adriatic": "アドリア海の港"
+   "p-harbour-adriatic": "アドリア海の港",
+   "p-mw-alps": "ブリュムリスアルプ小屋と天の川",
+   "p-mw-dunes": "砂丘の上の天の川",
+   "p-mw-desert": "砂漠の天の川",
+   "p-star-trails": "北極星を中心とした星の軌跡"
   },
   "bgGroups": {
    "wedding": "挙式",
    "indoor": "パーティー＆室内",
    "nature": "庭園＆自然",
-   "water": "海＆湖"
+   "water": "海＆湖",
+   "sky": "星空"
   },
   "recTime": "録画時間",
   "cardSlots": "このカメラのカードスロット",

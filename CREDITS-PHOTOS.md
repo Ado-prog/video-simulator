@@ -163,6 +163,10 @@ The photos in `public/bg/` listed below come from Wikimedia Commons (cropped to 
 
 | Background | File | Author | Licence |
 |---|---|---|---|
+| p-mw-alps | [Blümlisalphütte and the Milky Way.jpg](https://commons.wikimedia.org/wiki/File:Bl%C3%BCmlisalph%C3%BCtte_and_the_Milky_Way.jpg) | Deralpinbergsteiger | CC BY-SA 4.0 |
+| p-mw-dunes | [Milky Way over dunes in Great Sand Dunes National Park, Colorado, United States.jpg](https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg) | NPS/Patrick Myers | Public domain |
+| p-mw-desert | [Eagletail Mountains Wilderness - Milky Way.jpg](https://commons.wikimedia.org/wiki/File:Eagletail_Mountains_Wilderness_-_Milky_Way.jpg) | Jim Vajda | CC BY 2.0 |
+| p-star-trails | [2016-05 Grand Ballon circumpolar star trails 02.jpg](https://commons.wikimedia.org/wiki/File:2016-05_Grand_Ballon_circumpolar_star_trails_02.jpg) | 0x010C | CC BY-SA 4.0 |
 | church | [Launceston, St. Mary Magdalene's Church, The nave from the north aisle - geograph.org.uk - 5746563.jpg](https://commons.wikimedia.org/wiki/File:Launceston,_St._Mary_Magdalene%27s_Church,_The_nave_from_the_north_aisle_-_geograph.org.uk_-_5746563.jpg) | Michael Garlick | CC BY-SA 2.0 |
 | forest-path | [Forest path through a deciduous forest in spring, Finland.jpg](https://commons.wikimedia.org/wiki/File:Forest_path_through_a_deciduous_forest_in_spring,_Finland.jpg) | Sanzzu | CC BY-SA 4.0 |
 | palace-ballroom | [Venice, San Marco, Napoleonic Wing (1810), ballroom 2.jpg](https://commons.wikimedia.org/wiki/File:Venice,_San_Marco,_Napoleonic_Wing_(1810),_ballroom_2.jpg) | Armin Kleiner | CC BY-SA 4.0 |

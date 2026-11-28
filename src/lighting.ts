@@ -378,9 +378,13 @@ export const BACKDROPS: Record<string, { kind: BackdropKind; palette: Partial<Sc
   "p-vineyard-danube": { kind: "photo", photo: "bg/vineyard-danube.jpg", palette: { indoor: false } }, // Wikimedia Commons, CC BY-SA 4.0
   "p-bay-sunset": { kind: "photo", photo: "bg/bay-sunset.jpg", palette: { indoor: false } }, // Wikimedia Commons, CC BY-SA 3.0 at
   "p-harbour-adriatic": { kind: "photo", photo: "bg/harbour-adriatic.jpg", palette: { indoor: false } }, // Wikimedia Commons, CC BY-SA 3.0 at
+  "p-mw-alps": { kind: "photo", photo: "bg/mw-alps.jpg", palette: { indoor: false } }, // Wikimedia Commons
+  "p-mw-dunes": { kind: "photo", photo: "bg/mw-dunes.jpg", palette: { indoor: false } }, // Wikimedia Commons
+  "p-mw-desert": { kind: "photo", photo: "bg/mw-desert.jpg", palette: { indoor: false } }, // Wikimedia Commons
+  "p-star-trails": { kind: "photo", photo: "bg/star-trails.jpg", palette: { indoor: false } }, // Wikimedia Commons
 };
 
-export const PHOTO_BACKDROPS = ["p-church", "p-mosque-gazi", "p-mosque-mihrab", "p-mosque-ornament", "p-hall", "p-palace-ballroom", "p-library", "p-palm-house", "p-garden-sea", "p-garden-chairs", "p-rose-pergola", "p-hill-aisle", "p-forest-path", "p-vineyard-danube", "p-beach-arch", "p-lake-sunset", "p-bay-sunset", "p-harbour-adriatic"] as const;
+export const PHOTO_BACKDROPS = ["p-church", "p-mosque-gazi", "p-mosque-mihrab", "p-mosque-ornament", "p-hall", "p-palace-ballroom", "p-library", "p-palm-house", "p-garden-sea", "p-garden-chairs", "p-rose-pergola", "p-hill-aisle", "p-forest-path", "p-vineyard-danube", "p-beach-arch", "p-lake-sunset", "p-bay-sunset", "p-harbour-adriatic", "p-mw-alps", "p-mw-dunes", "p-mw-desert", "p-star-trails"] as const;
 
 /** Photo backdrops grouped for the picker under the monitor. */
 export const BACKDROP_GROUPS = {
@@ -388,4 +392,7 @@ export const BACKDROP_GROUPS = {
   indoor: ["p-hall", "p-palace-ballroom", "p-library", "p-palm-house"],
   nature: ["p-garden-sea", "p-garden-chairs", "p-rose-pergola", "p-hill-aisle", "p-forest-path", "p-vineyard-danube"],
   water: ["p-beach-arch", "p-lake-sunset", "p-bay-sunset", "p-harbour-adriatic"],
+  sky: ["p-mw-alps", "p-mw-dunes", "p-mw-desert", "p-star-trails"],
 } as const;
+/** Night-sky photos: shown with the starry-sky light scene. */
+export const SKY_BACKDROPS: readonly string[] = BACKDROP_GROUPS.sky;

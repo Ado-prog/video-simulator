@@ -758,7 +758,7 @@ function AudioMeter({ m, H }: { m: MeterInput; H: number }) {
 }
 
 /** Night sky: stars (pin-points or trails) and the Milky Way band. Drawn at infinity. */
-function AstroSky({ w, h, trailPx }: { w: number; h: number; trailPx: number }) {
+function AstroSky({ w, h, trailPx, starsOnly }: { w: number; h: number; trailPx: number; starsOnly?: boolean }) {
   const stars = useMemo(() => {
     let seed = 20261128;
     const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -795,16 +795,16 @@ function AstroSky({ w, h, trailPx }: { w: number; h: number; trailPx: number }) 
         <filter id="m-mw-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={h * 0.06} /></filter>
         <filter id="m-mw-dust" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={h * 0.025} /></filter>
       </defs>
-      <g filter="url(#m-mw-glow)" opacity={0.5}>
+      {!starsOnly && <g filter="url(#m-mw-glow)" opacity={0.5}>
         {glow.map((g, i) => (
           <ellipse key={i} cx={g.x} cy={g.y} rx={w * 0.16} ry={h * 0.1} fill={i < 2 ? "#e8c9a0" : "#b9c6e6"} opacity={i < 2 ? 0.75 : 0.5} transform={`rotate(-32 ${g.x} ${g.y})`} />
         ))}
-      </g>
-      <g filter="url(#m-mw-dust)" opacity={0.55}>
+      </g>}
+      {!starsOnly && <g filter="url(#m-mw-dust)" opacity={0.55}>
         {glow.slice(0, 4).map((g, i) => (
           <ellipse key={i} cx={g.x + w * 0.02} cy={g.y + h * 0.015} rx={w * 0.1} ry={h * 0.025} fill="#05070d" transform={`rotate(-32 ${g.x} ${g.y})`} />
         ))}
-      </g>
+      </g>}
       {out.filter((s) => s.y < horizon).map((s, i) =>
         trailPx > 0.6 ? (
           <path key={i} d={trail(s.x, s.y)} stroke={s.c} strokeWidth={s.r * 1.6} strokeLinecap="round" fill="none" opacity={s.a * dim} />
@@ -1193,6 +1193,36 @@ export default function Monitor(p: Props) {
                   />
                 </g>
               )}
+              {p.photo && p.astro && p.astro.trailPx > 0.6 && (
+                // star trails on a real night photo: the photo's pin-point stars fade, arcs are drawn over the sky only
+                <g mask="url(#m-sky-mask)">
+                  <defs>
+                    <linearGradient id="m-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#fff" />
+                      <stop offset="0.3" stopColor="#fff" />
+                      <stop offset="0.5" stopColor="#000" />
+                    </linearGradient>
+                    <mask id="m-sky-mask" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+                      <rect width={W} height={H} fill="url(#m-sky-grad)" />
+                    </mask>
+                    <filter id="m-trail" x="-10%" y="-10%" width="120%" height="120%">
+                      <feGaussianBlur stdDeviation="2.2" />
+                    </filter>
+                  </defs>
+                  <image
+                    href={p.photo}
+                    filter="url(#m-trail)"
+                    x={W / 2 - (W * photoZoom) / 2}
+                    y={H / 2 - (H * photoZoom) / 2}
+                    width={W * photoZoom}
+                    height={H * photoZoom}
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                  <g style={{ mixBlendMode: "screen" }}>
+                    <AstroSky w={W} h={H * 1.3} trailPx={p.astro.trailPx} starsOnly />
+                  </g>
+                </g>
+              )}
               {!p.photo && !P.indoor && p.backdrop !== "sea" && (
                 <g filter="url(#m-b-hills)">
                   <path
@@ -1273,6 +1303,7 @@ export default function Monitor(p: Props) {
                 );
               })}
 
+              {!p.astro && (
               <g filter="url(#m-b-branch)">
                 <g transform={layer(branchD)}>
                   <g transform={`translate(${-halfW(branchD)} ${-frameH(branchD) * 0.2}) scale(${frameH(branchD) / 1.5})`}>
@@ -1291,6 +1322,7 @@ export default function Monitor(p: Props) {
                   </g>
                 </g>
               </g>
+              )}
             </g>
 
             </g>

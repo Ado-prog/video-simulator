@@ -231,13 +231,18 @@
    "p-palm-house": "Invernadero de palmeras",
    "p-vineyard-danube": "Viñedo junto al Danubio",
    "p-bay-sunset": "Bahía al atardecer",
-   "p-harbour-adriatic": "Puerto del Adriático"
+   "p-harbour-adriatic": "Puerto del Adriático",
+   "p-mw-alps": "Refugio Blümlisalp y Vía Láctea",
+   "p-mw-dunes": "Vía Láctea sobre dunas",
+   "p-mw-desert": "Vía Láctea en el desierto",
+   "p-star-trails": "Trazos de estrellas alrededor de la Polar"
   },
   "bgGroups": {
    "wedding": "Ceremonia",
    "indoor": "Fiesta e interior",
    "nature": "Jardín y naturaleza",
-   "water": "Mar y lago"
+   "water": "Mar y lago",
+   "sky": "Cielo estrellado"
   },
   "recTime": "Tiempo de grabación",
   "cardSlots": "Ranuras de tarjeta de esta cámara",

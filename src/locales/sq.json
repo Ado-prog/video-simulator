@@ -231,13 +231,18 @@
    "p-palm-house": "Serrë palmash",
    "p-vineyard-danube": "Vreshtë buzë Danubit",
    "p-bay-sunset": "Gji në perëndim",
-   "p-harbour-adriatic": "Port në Adriatik"
+   "p-harbour-adriatic": "Port në Adriatik",
+   "p-mw-alps": "Kasolle Blümlisalp & Rruga e Qumështit",
+   "p-mw-dunes": "Rruga e Qumështit mbi duna",
+   "p-mw-desert": "Rruga e Qumështit në shkretëtirë",
+   "p-star-trails": "Gjurmë yjesh rreth Yllit Polar"
   },
   "bgGroups": {
    "wedding": "Ceremoni",
    "indoor": "Festë & brenda",
    "nature": "Kopsht & natyrë",
-   "water": "Det & liqen"
+   "water": "Det & liqen",
+   "sky": "Qiell me yje"
   },
   "recTime": "Koha e incizimit",
   "cardSlots": "Folezat e kartave në këtë kamerë",

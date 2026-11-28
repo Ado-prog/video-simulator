@@ -231,13 +231,18 @@
    "p-palm-house": "Palmiye serası",
    "p-vineyard-danube": "Tuna kıyısında bağ",
    "p-bay-sunset": "Gün batımında koy",
-   "p-harbour-adriatic": "Adriyatik limanı"
+   "p-harbour-adriatic": "Adriyatik limanı",
+   "p-mw-alps": "Blümlisalp kulübesi & Samanyolu",
+   "p-mw-dunes": "Kum tepeleri üzerinde Samanyolu",
+   "p-mw-desert": "Çölde Samanyolu",
+   "p-star-trails": "Kutup Yıldızı çevresinde yıldız izleri"
   },
   "bgGroups": {
    "wedding": "Tören",
    "indoor": "Kutlama & iç mekân",
    "nature": "Bahçe & doğa",
-   "water": "Deniz & göl"
+   "water": "Deniz & göl",
+   "sky": "Yıldızlı gökyüzü"
   },
   "recTime": "Kayıt süresi",
   "cardSlots": "Bu kameradaki kart yuvaları",

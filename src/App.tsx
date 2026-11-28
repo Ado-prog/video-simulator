@@ -47,6 +47,7 @@ import {
   BACKDROPS,
   PHOTO_BACKDROPS,
   BACKDROP_GROUPS,
+  SKY_BACKDROPS,
   type BackdropKind,
   CPL_LOSS,
   pickNd,
@@ -205,11 +206,18 @@ export default function App() {
   const [lightK, setLightK] = useState(scene.kelvin);
   const [backdropId, setBackdropId] = useState("p-garden-sea");
   const bd = BACKDROPS[backdropId];
-  const astroScene = sceneId === "astro"; // starry sky: drawn landscape under the Milky Way, photo backgrounds don't fit
-  const viewPalette = bd && !astroScene ? { ...scene.palette, ...bd.palette } : scene.palette;
-  const backdropKind: BackdropKind = bd && !astroScene ? bd.kind : scene.palette.indoor ? "curtain" : "trees";
+  const astroScene = sceneId === "astro"; // starry sky: only night-sky photos (or the drawn landscape) fit
+  const skyPhoto = SKY_BACKDROPS.includes(backdropId);
+  const usePhoto = !!bd?.photo && (astroScene ? skyPhoto : !skyPhoto);
+  const viewPalette = bd && usePhoto ? { ...scene.palette, ...bd.palette } : bd && !bd.photo && !astroScene ? { ...scene.palette, ...bd.palette } : scene.palette;
+  const backdropKind: BackdropKind = usePhoto ? "photo" : bd && !bd.photo && !astroScene ? bd.kind : scene.palette.indoor ? "curtain" : "trees";
+  const pickBackdrop = (k: string) => {
+    setBackdropId(k);
+    if (SKY_BACKDROPS.includes(k) && sceneId !== "astro") selectScene("astro");
+  };
   const selectScene = (id: string) => {
     setSceneId(id);
+    if (id === "astro") setBackdropId((b) => (SKY_BACKDROPS.includes(b) || !b.startsWith("p-") ? b : "p-mw-alps"));
     const s = SCENES.find((x) => x.id === id);
     if (s) setLightK(s.kelvin);
     setBoost(0);
@@ -2206,8 +2214,8 @@ export default function App() {
             palette={viewPalette}
             backdrop={backdropKind}
             illu={ILLU}
-            photo={bd?.photo && !astroScene ? `./${bd.photo}` : undefined}
-            astro={astroScene ? { trailPx } : undefined}
+            photo={usePhoto ? `./${bd!.photo}` : undefined}
+            astro={astroScene ? { trailPx: backdropId === "p-star-trails" ? 0 : trailPx } : undefined}
             exposureDelta={shownDelta}
             cast={cast}
             grain={noiseOn ? noiseAmt : 0}
@@ -2289,12 +2297,12 @@ export default function App() {
               {bd?.photo && <img className="bg-mini" src={`./${bd.photo.replace("bg/", "bg/thumb/").replace(".jpg", ".webp")}`} alt="" />}
               <span className="bg-picker-name">{backdropId.startsWith("p-") ? t.photoBackdrops[backdropId as (typeof PHOTO_BACKDROPS)[number]] : t.backdrops[backdropId as "auto"]}</span>
             </summary>
-            {(["nature", "water", "indoor"] as (keyof typeof BACKDROP_GROUPS)[]).map((g) => (
+            {(["nature", "water", "indoor", "sky"] as (keyof typeof BACKDROP_GROUPS)[]).map((g) => (
               <div key={g} className="bg-group">
                 <p className="bg-group-label">{t.bgGroups[g]}</p>
                 <div className="bg-strip">
                   {BACKDROP_GROUPS[g].map((k) => (
-                    <button key={k} type="button" className={`bg-thumb ${backdropId === k ? "is-on" : ""}`} onClick={() => setBackdropId(k)} aria-pressed={backdropId === k}>
+                    <button key={k} type="button" className={`bg-thumb ${backdropId === k ? "is-on" : ""}`} onClick={() => pickBackdrop(k)} aria-pressed={backdropId === k}>
                       <img src={`./${BACKDROPS[k].photo!.replace("bg/", "bg/thumb/").replace(".jpg", ".webp")}`} alt="" loading="lazy" />
                       <span>{t.photoBackdrops[k]}</span>
                     </button>
@@ -2306,7 +2314,7 @@ export default function App() {
               <p className="bg-group-label">{t.bgDrawn}</p>
               <div className="bg-drawn">
                 {(["auto", "garden", "curtain", "forest"] as const).map((k) => (
-                  <button key={k} type="button" className={`bg-chip ${backdropId === k ? "is-on" : ""}`} onClick={() => setBackdropId(k)} aria-pressed={backdropId === k}>{t.backdrops[k]}</button>
+                  <button key={k} type="button" className={`bg-chip ${backdropId === k ? "is-on" : ""}`} onClick={() => pickBackdrop(k)} aria-pressed={backdropId === k}>{t.backdrops[k]}</button>
                 ))}
               </div>
             </div>
@@ -2315,7 +2323,7 @@ export default function App() {
                 <p className="bg-group-label">{t.bgGroups[g]}</p>
                 <div className="bg-strip">
                   {BACKDROP_GROUPS[g].map((k) => (
-                    <button key={k} type="button" className={`bg-thumb ${backdropId === k ? "is-on" : ""}`} onClick={() => setBackdropId(k)} aria-pressed={backdropId === k}>
+                    <button key={k} type="button" className={`bg-thumb ${backdropId === k ? "is-on" : ""}`} onClick={() => pickBackdrop(k)} aria-pressed={backdropId === k}>
                       <img src={`./${BACKDROPS[k].photo!.replace("bg/", "bg/thumb/").replace(".jpg", ".webp")}`} alt="" loading="lazy" />
                       <span>{t.photoBackdrops[k]}</span>
                     </button>
