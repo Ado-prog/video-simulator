@@ -36,7 +36,7 @@ const KNOWN: Record<string, [number, number]> = {
   "RF 24-70mm F2.8 L IS USM": [0.21, 900], "RF 28-70mm F2 L USM": [0.39, 1430], "RF 70-200mm F2.8 L IS USM Z": [0.49, 1110],
   "RF 15-35mm F2.8 L IS USM": [0.28, 840], "RF 24-105mm F4 L IS USM": [0.45, 700], "RF 50mm F1.2 L USM": [0.4, 950],
   "RF 85mm F1.2 L USM": [0.85, 1195], "RF 50mm F1.8 STM": [0.3, 160], "RF 100-500mm F4.5-7.1 L IS USM": [0.9, 1370],
-  "RF 100mm F2.8 L Macro IS USM": [0.26, 730], "RF 35mm F1.8 Macro IS STM": [0.17, 305], "RF 85mm F2 Macro IS STM": [0.35, 500],
+  "RF 100mm F2.8 L Macro IS USM": [0.26, 730], "RF 135mm F1.8 L IS USM": [0.7, 935], "RF 35mm F1.8 Macro IS STM": [0.17, 305], "RF 85mm F2 Macro IS STM": [0.35, 500],
   "Nikkor Z 24-70mm f/2.8 S": [0.38, 805], "Nikkor Z 70-200mm f/2.8 VR S": [0.5, 1360], "Nikkor Z 14-24mm f/2.8 S": [0.28, 650],
   "Nikkor Z 24-120mm f/4 S": [0.35, 630], "Nikkor Z 50mm f/1.8 S": [0.4, 415], "Nikkor Z 85mm f/1.8 S": [0.8, 470],
   "Nikkor Z 50mm f/1.2 S": [0.45, 1090], "Nikkor Z 135mm f/1.8 S Plena": [0.82, 995], "Nikkor Z MC 105mm f/2.8 VR S": [0.29, 630],
@@ -50,13 +50,14 @@ const NO_AFMF = [
   "Lumix S 18-40mm", "FE 50mm F1.8", "FE 28-70mm", "E PZ 16-50mm", "E 18-135mm", "DC DN Contemporary", "17-28mm F/2.8", "28-200mm F/2.8-5.6",
   "17-70mm F/2.8", "RF-S ", "RF 50mm F1.8", "Nikkor Z DX", "Nikkor Z 40mm", "Nikkor Z 28-75mm", "Nikkor Z 24-200mm", "Nikkor Z 28-400mm",
   "Nikkor Z 35mm f/1.4", "Lumix G 42.5mm", "Lumix G Vario 12-60mm",
+  "VXD G2", "35-150mm", // Tamron: AF/MF only via the Focus Set button
 ];
 const AP_RING = [
   " GM", "FE 24-50mm F2.8 G", "FE 16-25mm F2.8 G", "FE 20-70mm F4 G", "DG DN Art", "DG DN II Art", "DG DN OS Sports", " VCM", "USM Z",
-  "Vario-Summilux 10-25mm",
+  "Vario-Summilux 10-25mm", "Summilux 25mm", "70-200mm F4 Macro G OSS II",
 ];
 const NO_AP_RING = ["FE 100-400mm"]; // GM, but no aperture ring
-const ZOOM_LOCK = ["28-200mm", "24-240mm", "24-200mm", "28-400mm", "100-400mm", "100-500mm", "50-400mm", "70-300mm", "18-150mm", "18-140mm", "50-250mm", "RF 24-105mm F4 L", "DG DN II Art", "70-350mm"];
+const ZOOM_LOCK = ["28-200mm", "24-240mm", "24-200mm", "28-400mm", "100-400mm", "100-500mm", "50-400mm", "70-300mm", "18-150mm", "18-140mm", "50-250mm", "RF 24-105mm F4 L", "RF 24-70mm F2.8 L", "DG DN II Art", "70-350mm"];
 const LIMITER_AT: [string, number][] = [
   ["70-200mm F2.8 GM", 3], ["70-200mm F4 Macro", 3], ["100-400mm F4.5-5.6 GM", 3], ["90mm F2.8 Macro", 0.5], ["135mm F1.8 GM", 1.5],
   ["Lumix S PRO 70-200mm", 5], ["Lumix S 70-300mm", 3], ["Lumix S 100mm F2.8 Macro", 0.5], ["Vario-Elmar 100-400mm", 5],
@@ -71,7 +72,7 @@ export function lensFx(lens: Lens): LensFx {
   const zoom = lens.minFocal !== lens.maxFocal;
   const pro =
     has(n, " L ", " GM", "S PRO", "Art", "Sports", "Leica", "Plena") || n.endsWith(" S") || has(n, " S ") && m === "Nikon" || (m === "Sony" && (n.endsWith(" G") || has(n, " G ")));
-  const ois = has(n, "O.I.S.", "OSS", " IS ", " VR", " VC", " OS ", "Vario-Elmar", "Vario-Elmarit", "X Vario", "G Vario", "42.5mm");
+  const ois = has(n, "O.I.S.", "OSS", " IS ", " VR", " VC ", " OS ", "Vario-Elmar", "Vario-Elmarit", "X Vario", "Lumix G Vario", "42.5mm");
   const lim = LIMITER_AT.find(([k]) => n.includes(k));
   const apRing = AP_RING.some((k) => n.includes(k)) && !NO_AP_RING.some((k) => n.includes(k));
   const known = KNOWN[n];
@@ -85,12 +86,12 @@ export function lensFx(lens: Lens): LensFx {
         : Math.round((lens.maxFocal * 0.0075 + 0.07) * 100) / 100;
   return {
     ois,
-    afmf: !NO_AFMF.some((k) => n.includes(k)),
+    afmf: !NO_AFMF.some((k) => n.includes(k)) && !["DJI", "Insta360", "Hasselblad"].includes(m), // fixed lenses: no switches
     limiter: lim && lim[1] > 0 ? lim[1] : null,
     apRing,
-    declick: apRing && !has(n, "Vario-Summilux"),
+    declick: apRing && !has(n, "Vario-Summilux", "Summilux 25mm"),
     clutch: has(n, "S PRO", "Vario-Summilux 10-25mm"),
-    fn: (m === "Sony" && pro) || (m === "Sigma" && has(n, "Art", "Sports")) || (m === "Nikon" && has(n, "f/2.8 S", "f/1.2 S", "Plena", "VR S")) || has(n, "S PRO 70-200mm", "G2", "35-150mm", "50-400mm"),
+    fn: (m === "Sony" && pro) || (m === "Sigma" && has(n, "Art", "Sports")) || (m === "Nikon" && has(n, "f/2.8 S", "f/1.2 S", "Plena", "VR S", "24-120mm f/4 S")) || has(n, "S PRO 70-200mm", "G2", "35-150mm", "50-400mm"),
     ctrlRing: m === "Canon" || m === "Nikon",
     zoomLock: zoom && ZOOM_LOCK.some((k) => n.includes(k)),
     pz: has(n, " PZ"),
@@ -126,6 +127,26 @@ export type MicFx = {
   app?: AppKey[]; // settings in the receiver menu or the maker's app
 };
 
+// connector names: shoe words and decimal separator in the reader's language
+const SHOE: Record<string, [string, string]> = {
+  de: ["Schuh", "digital"], bs: ["sanke", "digitalne"], sr: ["sanke", "digitalne"], sq: ["këpucë", "digjitale"], en: ["shoe", "digital"],
+  tr: ["pabuç", "dijital"], es: ["zapata", "digital"], fr: ["griffe", "numérique"], ru: ["башмак", "цифровой"], ja: ["シュー", "デジタル"],
+  zh: ["热靴", "数字"], ko: ["슈", "디지털"],
+};
+const PANA_SHOE: Record<string, string> = {
+  de: "Digitaler Blitzschuh", bs: "Digitalne sanke za blic", sr: "Digitalne sanke za blic", sq: "Këpucë dixhitale", en: "Digital hot shoe",
+  tr: "Dijital flaş pabucu", es: "Zapata digital", fr: "Griffe numérique", ru: "Цифровой башмак", ja: "デジタルシュー", zh: "数字热靴", ko: "디지털 슈",
+};
+export function connLabel(conn: string, lang: string) {
+  const [shoe, dig] = SHOE[lang] ?? SHOE.en;
+  const dot = ["en", "ja", "zh", "ko"].includes(lang);
+  return conn
+    .replace("@MI", `Multi Interface ${shoe} (${dig})`)
+    .replace("@MF", `Multi-Function ${shoe} (${dig})`)
+    .replace("@PANA", PANA_SHOE[lang] ?? PANA_SHOE.en)
+    .replace(/3,5 mm/g, dot ? "3.5 mm" : "3,5 mm");
+}
+
 export type CamKey = "pattern" | "f32" | "ch4" | "level" | "wind" | "rate" | "hp" | "power";
 export type AppKey = "gain" | "hpf" | "f32" | "tc" | "safety" | "stereo" | "led" | "nc" | "rec" | "fw";
 
@@ -135,7 +156,7 @@ const XLR = "XLR";
 const MIC_FX: Record<string, MicFx> = {
   "rode-wpro": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 260, gainAssist: true, monitor: true, usb: true, timecode: true, mute: true, lowCut: [75, 150], app: ["gain", "hpf", "f32", "tc", "safety", "stereo", "led", "rec", "fw"] },
   "pana-dms1": {
-    conn: "Multi-Interface (digital)", power: "shoe", lowCut: [100, 200], lcNames: ["STD", "HI"], lcWind: true,
+    conn: "@PANA", power: "shoe", lowCut: [100, 200], lcNames: ["STD", "HI"], lcWind: true,
     noiseCut: { names: ["STD", "HI"], db: [4, 8] }, steps: [-20, 0, 20], dial: [-12, 12], micLim: ["OFF", "ON", "AUTO"],
     cam: ["pattern", "f32", "ch4", "level", "wind", "rate", "hp", "power"],
   },
@@ -143,26 +164,26 @@ const MIC_FX: Record<string, MicFx> = {
   "rode-wgo3": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 260, gainAssist: true, monitor: true, usb: true, mute: true, lowCut: [75, 150], app: ["gain", "hpf", "f32", "safety", "stereo", "led", "rec", "fw"] },
   "rode-wme": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 100, gainAssist: true, usb: true },
   "rode-vmntg": { conn: `${TRS} / USB-C`, power: "battery", hours: 30, lowCut: [75, 150], pad: [-20], boost: true, monitor: true, usb: true, autoPower: true, dial: [-20, 20], safetyCh: -20 },
-  "rode-vmgo2": { conn: `${TRS} / USB-C`, power: "plugin", monitor: true, usb: true },
+  "rode-vmgo2": { conn: `${TRS} / USB-C`, power: "plugin", usb: true },
   "rode-vmicro2": { conn: TRS, power: "plugin" },
   "rode-ntg4p": { conn: XLR, power: "phantom", hours: 150, lowCut: [75], pad: [-10], boost: true },
   "rode-ntg5": { conn: XLR, power: "phantom" },
   "dji-mic2": { conn: `${TRS} / USB-C`, power: "battery", hours: 6, range: 250, lowCut: [150], steps: [-12, -6, 0, 6, 12], monitor: true, usb: true, mute: true, app: ["gain", "nc", "f32", "safety", "stereo", "rec", "fw"] },
   "dji-micmini": { conn: `${TRS} / USB-C`, power: "battery", hours: 11, range: 400, steps: [-12, -6, 0, 6, 12], mute: true },
   "senn-mke600": { conn: XLR, power: "aa", hours: 150, lowCut: [100] },
-  "senn-mke400": { conn: "3,5 mm TRS/TRRS", power: "battery", hours: 100, lowCut: [200], steps: [-20, 0, 20], monitor: true, autoPower: true },
+  "senn-mke400": { conn: "3,5 mm TRS/TRRS", power: "aa", hours: 100, lowCut: [200], steps: [-20, 0, 20], monitor: true, autoPower: true },
   "senn-profile": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 245, monitor: true, usb: true, mute: true },
   "senn-ewdp": { conn: `${TRS} / XLR`, power: "aa", hours: 12, range: 100, mute: true },
   "deity-d3pro": { conn: "3,5 mm TRRS (Smart)", power: "battery", hours: 51, lowCut: [75, 150], autoPower: true, dial: [-20, 20] },
   "holly-m2": { conn: `${TRS} / USB-C`, power: "battery", hours: 10, range: 300 },
   "holly-max": { conn: `${TRS} / USB-C`, power: "battery", hours: 7.5, range: 250, monitor: true, mute: true },
-  "sony-ecmb10": { conn: "MI-Schuh (digital)", power: "shoe", noiseCut: { names: ["ON"], db: [6] }, cam: ["level", "wind", "f32", "rate", "hp", "power"] },
-  "sony-ecmb1m": { conn: "MI-Schuh (digital)", power: "shoe", lowCut: [100], lcNames: ["LC"], pad: [-10, -20], noiseCut: { names: ["ON"], db: [6] }, cam: ["level", "wind", "f32", "ch4", "rate", "hp", "power"] },
-  "canon-dme1d": { conn: "Multi-Funktions-Schuh (digital)", power: "shoe", lowCut: [100], lcWind: true, cam: ["level", "wind", "ch4", "rate", "hp", "power"] },
+  "sony-ecmb10": { conn: "@MI", power: "shoe", noiseCut: { names: ["ON"], db: [6] }, cam: ["level", "wind", "f32", "rate", "hp", "power"] },
+  "sony-ecmb1m": { conn: "@MI", power: "shoe", lowCut: [100], lcNames: ["LC"], pad: [-10, -20], noiseCut: { names: ["ON"], db: [6] }, cam: ["level", "wind", "f32", "ch4", "rate", "hp", "power"] },
+  "canon-dme1d": { conn: "@MF", power: "shoe", lowCut: [100], lcWind: true, cam: ["level", "wind", "ch4", "rate", "hp", "power"] },
   "nikon-me1": { conn: TRS, power: "plugin", lowCut: [100] },
   "dji-mic3": { conn: `${TRS} / USB-C`, power: "battery", hours: 8, range: 400, lowCut: [150], steps: [-12, -6, 0, 6, 12], monitor: true, usb: true, timecode: true, mute: true, app: ["gain", "nc", "f32", "tc", "safety", "stereo", "rec", "fw"] },
   "dji-mic1": { conn: `${TRS} / USB-C`, power: "battery", hours: 5.5, range: 250, lowCut: [150], monitor: true, mute: true },
-  "rode-wgo2": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 200, pad: [-10, -20], usb: true, mute: true },
+  "rode-wgo2": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 200, pad: [-12, -24], usb: true, mute: true },
   "rode-wmicro": { conn: "USB-C / Lightning", power: "battery", hours: 7, range: 100, gainAssist: true, phone: true },
   "rode-vmproplus": { conn: TRS, power: "battery", hours: 100, lowCut: [75, 150], steps: [-10, 0, 20], boost: true, autoPower: true, safetyCh: -10 },
   "senn-mke200": { conn: "3,5 mm TRS/TRRS", power: "plugin" },
@@ -175,7 +196,7 @@ const MIC_FX: Record<string, MicFx> = {
   "zoom-f2": { conn: "microSD", power: "aa", hours: 15, lowCut: [80, 160] },
   "tascam-dr10l": { conn: "microSD", power: "aa", hours: 24, lowCut: [80, 120], timecode: true },
   "shure-movemic": { conn: "Bluetooth / USB-C", power: "battery", hours: 8, range: 30, phone: true },
-  "sony-ecmw3": { conn: "MI-Schuh (digital) / 3,5 mm", power: "battery", hours: 6, range: 150, lowCut: [100], lcNames: ["LC"], pad: [-10, -20], mute: true },
+  "sony-ecmw3": { conn: "@MI / 3,5 mm", power: "battery", hours: 6, range: 150, lowCut: [100], lcNames: ["LC"], pad: [-10, -20], mute: true },
   "comica-vimo": { conn: `${TRS} / USB-C`, power: "battery", hours: 7, range: 200, mute: true },
 };
 

@@ -11,7 +11,7 @@ import { focusModes, focusLabel, focusTag, fixedFocus, validFocus, type FocusKin
 import PhotoDiagram from "./PhotoDiagram";
 import { LensArt, IrisArt, CameraArt, MicArt, GearPhotoView, cameraKind } from "./GearArt";
 import { CAMERA_PHOTOS, LENS_PHOTOS, MIC_PHOTOS } from "./photos";
-import { lensFx, micFx, lowCutDb, fxText } from "./features";
+import { lensFx, micFx, lowCutDb, fxText, connLabel } from "./features";
 import { DICT, LANGUAGES, fill, loadLang, saveLang, type Lang } from "./i18n";
 import { BRANDS, CAMERAS, lensesForCamera, maxApertureAt, logProfilesFor, type Lens } from "./gear";
 import {
@@ -1884,7 +1884,7 @@ export default function App() {
               <div className="fx-box">
                 <p className="eyebrow">{fx.micFx}</p>
                 <p className="chip-row">
-                  <span className="chip">{fill(fx.conn, mfx.conn)}</span>
+                  <span className="chip">{fill(fx.conn, connLabel(mfx.conn, lang))}</span>
                   <span className="chip">
                     {{ plugin: fx.pwPlugin, battery: fx.pwBattery, phantom: fx.pwPhantom, shoe: fx.pwShoe, aa: fx.pwAa }[mfx.power]}
                     {mfx.hours ? ` · ${fill(fx.hours, mfx.hours)}` : ""}
