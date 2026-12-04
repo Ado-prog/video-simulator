@@ -1160,9 +1160,31 @@ export default function Monitor(p: Props) {
                 </feMerge>
               )}
             </filter>
-            <filter id="m-grain" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
-              <feTurbulence type="fractalNoise" baseFrequency={1.5} numOctaves={1} seed={7} />
-              <feColorMatrix type="saturate" values="0" />
+            {/* Sensor noise like a real camera: fine luminance grain with a little colour, strongest in the shadows,
+                and in video a new pattern every frame (it "boils"). fractalNoise sits near mid-grey, so its
+                contrast is stretched before it is blended in. */}
+            <filter id="m-grain" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H} colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency={2.2} numOctaves={1} seed={7}>
+                {isVideo && <animate attributeName="seed" values="7;19;3;42;11;27;5;33" dur="0.32s" calcMode="discrete" repeatCount="indefinite" />}
+              </feTurbulence>
+              <feColorMatrix type="saturate" values="0.35" />
+              <feComponentTransfer>
+                <feFuncR type="linear" slope={3.2} intercept={-1.1} />
+                <feFuncG type="linear" slope={3.2} intercept={-1.1} />
+                <feFuncB type="linear" slope={3.2} intercept={-1.1} />
+              </feComponentTransfer>
+            </filter>
+            {/* shadow noise: bright specks that lift the blacks (overlay alone hardly touches dark areas) */}
+            <filter id="m-grain-shadow" filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H} colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency={2.2} numOctaves={1} seed={13}>
+                {isVideo && <animate attributeName="seed" values="13;2;37;8;24;51;16;29" dur="0.32s" calcMode="discrete" repeatCount="indefinite" />}
+              </feTurbulence>
+              <feColorMatrix type="saturate" values="0.5" />
+              <feComponentTransfer>
+                <feFuncR type="linear" slope={2.6} intercept={-1.15} />
+                <feFuncG type="linear" slope={2.6} intercept={-1.15} />
+                <feFuncB type="linear" slope={2.6} intercept={-1.15} />
+              </feComponentTransfer>
             </filter>
           </defs>
 
@@ -1328,7 +1350,10 @@ export default function Monitor(p: Props) {
             </g>
 
             {p.grain > 0.01 && (
-              <rect width={W} height={H} filter="url(#m-grain)" opacity={p.grain} style={{ mixBlendMode: "overlay" }} />
+              <g data-noise="" style={{ pointerEvents: "none" }}>
+                <rect width={W} height={H} filter="url(#m-grain)" opacity={Math.min(1, p.grain * 1.6)} style={{ mixBlendMode: "overlay" }} />
+                <rect width={W} height={H} filter="url(#m-grain-shadow)" opacity={Math.min(0.9, p.grain * 1.1)} style={{ mixBlendMode: "screen" }} />
+              </g>
             )}
 
             {g > 0 && (
